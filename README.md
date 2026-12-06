@@ -316,25 +316,7 @@ Não aparece uma combinação de subcategorias com afinidade marcante. Os cinco 
 
 No cenário da captura (quantidade +10%, preço −8%, custos −10%, frete +12% e desconto em 0%), a Receita Líquida vai de R$ 54,19 mi para R$ 74,26 mi (+37,05%). **Quase tudo isso vem de zerar o desconto:** dos R$ 20,08 mi de ganho, R$ 17,95 mi são o desconto eliminado, e o resto (cerca de R$ 2,1 mi) vem do conjunto das outras alavancas.
 
-## Pontos de atenção
-
-**Sobre a leitura do relatório**
-
-- **A meta é comparada com a Venda Bruta**, e não com a Receita Líquida. O atingimento (de 109,8% a 123,4%) tem de ser lido assim.
-- **Sem selecionar um ano**, as medidas de meta e de "ano atual" usam o **último ano (2020)**, enquanto a coluna "Venda Anual" da tabela por filial soma todos os anos. Selecione um ano para comparar com a meta.
-- **Faturamento fora do calendário:** 5.110 itens (3.967 notas, R$ 3,11 mi de Venda Bruta) foram faturados em 2021, depois do fim do calendário. Eles aparecem como **"(Em branco)"** nos gráficos pela data de faturamento.
-- **Clientes:** a base tem 11.277 clientes, mas 5 nunca compraram. As medidas de "clientes na base" usam os 11.272 que compraram.
-
-**Sobre a qualidade dos dados** (nada foi corrigido)
-
-- **Notas com mais de um cliente, vendedor ou filial:** 18 notas têm mais de um cliente, 3.667 têm mais de um vendedor e 2.868 têm mais de uma filial (de 191.235). Isso é consequência de uma nota ser um checkout.
-- **Vendedores com o mesmo nome e ids diferentes:** *Carlos Eduardo* (ids 789 e 948) e *Maria Valentina* (ids 658 e 817). Por isso o vendedor é identificado pelo id.
-- **Subcategorias em duas categorias:** *Mochilas* e *Lancheiras* aparecem em duas categorias.
-- **Cidade duplicada:** *San Diego* (Califórnia) existe com dois ids (507 e 510).
-- **Metas anômalas:** a meta de dezembro de 2016 é de R$ 0,25 mi, contra R$ 1,2 a 3,8 mi nos outros meses de 2016. Três valores de meta se repetem em meses e filiais diferentes.
-- **Produto com custo acima do preço:** *Compasso Premium*.
-
-## Como reproduzir
+## Reprodução
 
 **Requisitos:** Python 3 com `openpyxl` (`pip install openpyxl`) e um Power BI Desktop recente, com suporte a projetos (`.pbip`).
 
