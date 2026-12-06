@@ -1,0 +1,58 @@
+table dFilial
+	lineageTag: 60ea4d9a-7e0d-4963-b261-d72847de3302
+
+	column id_filial
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f0848ca-4ec8-45e0-9187-8d700ae49704
+		summarizeBy: none
+		sourceColumn: id_filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column filial
+		dataType: string
+		lineageTag: 67f2f57d-a1b0-417f-91c3-013b8dbbe02e
+		summarizeBy: none
+		sourceColumn: filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column regiao
+		dataType: string
+		lineageTag: 7b542d7f-c85c-47f5-96ec-e9c538fc6980
+		summarizeBy: none
+		sourceColumn: regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: 1fb21850-150d-4e1b-b989-38930c25db1d
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 4db852fd-abb6-40a8-9c5d-90152503841e
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dFilial = m
+		mode: import
+		source =
+				let
+				  Origem = stgMetas,
+				  Colunas = Table.SelectColumns(Origem, {"id_filial", "filial", "regiao", "Estado", "UF"}),
+				  Distintas = Table.Distinct(Colunas),
+				  Renomeadas = Table.RenameColumns(Distintas, {{"Estado", "estado"}, {"UF", "uf"}})
+				in
+				  Renomeadas
+
+	annotation PBI_ResultType = Table
+

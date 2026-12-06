@@ -1,0 +1,27 @@
+// 3.4. filial-meses mais extremos (6 piores e 6 melhores atingimentos de meta)
+
+EVALUATE
+VAR FilialMes =
+    ADDCOLUMNS(
+        SUMMARIZECOLUMNS(
+            dFilial[filial],
+            dCalendario[Ano],
+            dCalendario[Mês],
+            "meta", SUM(ftmetas[valor])
+        ),
+        "real", COALESCE([05 Total Venda Bruto] - [13 Total Desconto], 0)
+    )
+VAR Ating = ADDCOLUMNS(FilialMes, "ating", 100 * DIVIDE([real], [meta]))
+RETURN
+    SELECTCOLUMNS(
+        UNION(
+            TOPN(6, Ating, [ating], ASC),
+            TOPN(6, Ating, [ating], DESC)
+        ),
+        "filial", dFilial[filial],
+        "mes", DATE(dCalendario[Ano], dCalendario[Mês], 1),
+        "meta", ROUND([meta], 0),
+        "realizado", ROUND([real], 0),
+        "ating_pct", ROUND([ating], 1)
+    )
+ORDER BY [ating_pct]

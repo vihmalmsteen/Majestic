@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU11",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Majestic_Pastel.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "BrickChart1454871868044",
+    "PBI_CV_25997FEB_F466_44FA_B562_AC4063283C4C",
+    "ImageGrid_FC5183B9_926C_45E0_B5F7_0CE9EAF1DA9B",
+    "TextEnhancerByMAQ46ASG0293G65JY43S89DKJ9",
+    "simpleImageEBC4593F96F1425FB3D84C5BF02B5075",
+    "advanceCardE03760C5AB684758B56AA29F9E6C257B",
+    "RadarChart1446119667547",
+    "packedBubble563FBEFA65CC43A48496B6BB533D9890"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU11",
+          "path": "BaseThemes/Fluent2-CY26SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "majestic_nav_1.png",
+          "path": "majestic_nav_1.png",
+          "type": "Image"
+        },
+        {
+          "name": "majestic_nav_2.png",
+          "path": "majestic_nav_2.png",
+          "type": "Image"
+        },
+        {
+          "name": "majestic_nav_3.png",
+          "path": "majestic_nav_3.png",
+          "type": "Image"
+        },
+        {
+          "name": "majestic_nav_4.png",
+          "path": "majestic_nav_4.png",
+          "type": "Image"
+        },
+        {
+          "name": "majestic_nav_5.png",
+          "path": "majestic_nav_5.png",
+          "type": "Image"
+        },
+        {
+          "name": "majestic_nav_6.png",
+          "path": "majestic_nav_6.png",
+          "type": "Image"
+        },
+        {
+          "name": "majestic_nav_7.png",
+          "path": "majestic_nav_7.png",
+          "type": "Image"
+        },
+        {
+          "name": "Majestic_Pastel.json",
+          "path": "Majestic_Pastel.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

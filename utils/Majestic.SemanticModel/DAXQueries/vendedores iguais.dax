@@ -1,0 +1,11 @@
+// 4.2. vendedores com o mesmo nome e ids diferentes
+
+EVALUATE
+FILTER(
+    ADDCOLUMNS(
+        VALUES(dVendedor[vendedor]),
+        "ids", CALCULATE(COUNTROWS(dVendedor)),
+        "id_vendedor", CALCULATE(CONCATENATEX(dVendedor, dVendedor[id_vendedor], ",", dVendedor[id_vendedor], ASC))
+    ),
+    [ids] > 1
+)

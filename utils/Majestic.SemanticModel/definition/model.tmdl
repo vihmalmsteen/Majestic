@@ -1,0 +1,39 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["stgVendas","stgMetas","ftvendas","ftmetas","dCalendario","dFilial","dLocal","dCliente","dProduto","dVendedor","dPagamento","Medidas","TbMedidas"]
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table ftvendas
+ref table DateTableTemplate_b2b25a23-c29f-4385-9bac-d09740b51dbd
+ref table LocalDateTable_81a6bb1c-4b41-49a7-8ceb-c5ead3019e61
+ref table LocalDateTable_af7c013f-696a-4f24-82fb-298803570c3a
+ref table ftmetas
+ref table LocalDateTable_2104462a-cdbe-48ed-a7dd-55e34042e6ad
+ref table dCalendario
+ref table dFilial
+ref table dLocal
+ref table dCliente
+ref table dProduto
+ref table dVendedor
+ref table dPagamento
+ref table AuxSubcategoria
+ref table Medidas
+ref table TbMedidas
+ref table SIMQuantidade
+ref table SIMPreço
+ref table SIMFrete
+ref table SIMCustos
+ref table SIMDesconto
+
+ref cultureInfo pt-BR
+

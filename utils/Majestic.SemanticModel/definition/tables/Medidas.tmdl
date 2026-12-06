@@ -1,0 +1,1226 @@
+table Medidas
+	lineageTag: df87dbe3-641c-479b-8654-2d0d3946fe69
+
+	measure '01 Quantidade Total' = SUM(ftvendas[quantidade])
+		formatString: #,0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 23cb7974-f7d3-4fa2-9a74-a6c9a1925e2e
+
+	measure '02 Frete Total' = SUM(ftvendas[frete_rateado])
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 764efc88-392f-4a77-8282-1550725b06fe
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '03 Quantidade Máxima por Item' =
+			
+			MAX(ftvendas[quantidade])
+		formatString: 0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 69d8ef5d-f8fa-42c4-a8be-ba8709dc3ab7
+
+	measure '04 Qtde Média por Item de Venda' =
+			
+			AVERAGE(
+			    ftvendas[quantidade]
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 86ae0a2e-5249-424a-9b5c-d9fc32cbfae2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SE Quantidade Mínima' =
+			
+			MIN(
+			    ftvendas[quantidade]
+			)
+		formatString: 0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 1b293256-8e7c-415a-a39f-cb5cee7d5afe
+
+	measure '05 Total Venda Bruto' =
+			
+			SUMX(
+			    ftvendas,
+			    ftvendas[quantidade] * RELATED(dProduto[valor_unitario])
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 77775411-6b02-430c-880b-592ea5cd68e0
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '06 Media Bruta por Item' =
+			
+			AVERAGEX(
+			    ftvendas,
+			    ftvendas[quantidade] * RELATED(dProduto[valor_unitario])
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 7fe992aa-644f-4bb2-895e-9d30a0c1a5f3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '07 Total do Custo' =
+			
+			SUMX(
+			    ftvendas,
+			    ftvendas[quantidade] * RELATED(dProduto[custo_unitario]))
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 1e81b8b2-77c5-43d1-b217-79ff9224c876
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '08 Custo Médio por Item' =
+			
+			AVERAGEX(
+			    ftvendas,
+			    ftvendas[quantidade] * RELATED(dProduto[custo_unitario]))
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: f04c6b66-7025-4609-8ed7-bae52525e320
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '09 Máximo Item de Venda' =
+			
+			MAXX(
+			    ftvendas,
+			    ftvendas[quantidade] * RELATED(dProduto[valor_unitario])
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 3c355c20-2d45-4b8e-b731-5eafb7276748
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '10 Mínimo Item de Venda' =
+			
+			MINX(
+			    ftvendas,
+			    ftvendas[quantidade] * RELATED(dProduto[valor_unitario])
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 5407dd7c-d7e6-4177-8953-1475c0b56522
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '11 Quantidade de Vendas' =
+			
+			DISTINCTCOUNT(ftvendas[nota_fiscal])
+		formatString: #,0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: d69ae812-b62a-41e3-b05a-e7ec483869e5
+
+	measure '12 Quantidade de Itens de Venda' =
+			
+			COUNTROWS(ftvendas)
+		formatString: 0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 145b5d32-f0f1-41d2-af59-433989d02fba
+
+	measure '13 Total Desconto' =
+			SUMX(
+			    ftvendas,
+			    ftvendas[quantidade] * RELATED(dProduto[valor_unitario]) * (ftvendas[desconto_pct] / 100)
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 2f339655-e36d-4ce4-8c8f-7d47a75a61f5
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '14 Receita Liquida' =
+			
+			
+			([05 Total Venda Bruto] - ([07 Total do Custo] + [02 Frete Total] + [13 Total Desconto]))
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: a41f140f-9593-4732-ab75-fc1703427abb
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '16 Ticket Médio' =
+			
+			DIVIDE(
+			    [05 Total Venda Bruto],[11 Quantidade de Vendas],BLANK()
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 7a1a7d0c-6688-481e-bd39-e19e67b28b4f
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '15 Margem de Lucro(%)' =
+			
+			DIVIDE(
+			    [14 Receita Liquida],
+			    [05 Total Venda Bruto],
+			    BLANK()
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: d8c3a30e-50c5-4c88-b142-95a1b8b9d1df
+
+	/// Clientes da dimensao dCliente, derivada das vendas: so entra quem comprou ao menos uma vez (11.272 clientes; a base do banco tem 11.277).
+	measure '17 Quantidade de Clientes na Base' =
+			
+			COUNTROWS(dCliente)
+		formatString: 0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 649bf546-eb7c-4382-aaf3-640b6c30f4f1
+
+	measure '18 Quantidade de Clientes Positivados' =
+			
+			DISTINCTCOUNT(ftvendas[cliente])
+		formatString: 0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 100d66c0-0dc7-47e5-96dd-4785bd186195
+
+	/// Clientes da dCliente sem venda no contexto atual (ex.: no ano filtrado). Mesma ressalva da medida 17 sobre a base.
+	measure '19 Clientes Não Positivados' =
+			
+			COUNTROWS(
+			    EXCEPT(
+			        VALUES(dCliente[cliente]),
+			        VALUES(ftvendas[cliente])
+			    )
+			)
+		formatString: 0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 1bf1a9f0-48ea-4bba-81c0-090e42f659e2
+
+	measure '20 America do Norte Vendas' =
+			
+			CALCULATE(
+			    [05 Total Venda Bruto],
+			    dLocal[continente] = "América do Norte"
+			)
+		displayFolder: B1 - America do Norte
+		lineageTag: f0b7c54f-b1c3-4e1c-9bc1-c3b24822a7ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '21 América do Norte Clientes Positivados' =
+			
+			CALCULATE(
+			    [18 Quantidade de Clientes Positivados],
+			    dLocal[continente] = "América do Norte"
+			)
+		formatString: 0
+		displayFolder: B1 - America do Norte
+		lineageTag: b24cf245-96f5-4e39-9479-66339d9644ea
+
+	measure '22 América do Norte Quantidade de Vendas' =
+			
+			CALCULATE(
+			    [11 Quantidade de Vendas],
+			    dLocal[continente] = "América do Norte"
+			)
+		formatString: 0
+		displayFolder: B1 - America do Norte
+		lineageTag: a39a023c-7daf-4d8d-b1a0-36caa0e49a39
+
+	measure '23 América do Norte Receita Líquida' =
+			
+			CALCULATE(
+			    [14 Receita Liquida],
+			    dLocal[continente] = "América do Norte"
+			)
+		displayFolder: B1 - America do Norte
+		lineageTag: 0b2aad9f-c5f4-44ad-b5ac-c3d9e06f13ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '24 Oceania Vendas' =
+			
+			CALCULATE(
+			    [05 Total Venda Bruto],
+			    dLocal[continente] = "Oceania"
+			)
+		displayFolder: B2 - Oceania
+		lineageTag: 656669ec-09de-4566-b67a-e1cd15568790
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '25 Oceania Clientes Positivados' =
+			
+			CALCULATE(
+			    [18 Quantidade de Clientes Positivados],
+			    dLocal[continente] = "Oceania"
+			)
+		formatString: 0
+		displayFolder: B2 - Oceania
+		lineageTag: f48d2aa2-a5bf-433e-9834-b9fac8ad14ae
+
+	measure '26 Oceania Quantidade de Vendas' =
+			
+			CALCULATE(
+			    [11 Quantidade de Vendas],
+			    dLocal[continente] = "Oceania"
+			)
+		formatString: 0
+		displayFolder: B2 - Oceania
+		lineageTag: f4babf2e-afab-4574-b634-10aab232eb00
+
+	measure '27 Oceania Receita Líquida' =
+			
+			CALCULATE(
+			    [14 Receita Liquida],
+			    dLocal[continente] = "Oceania"
+			)
+		displayFolder: B2 - Oceania
+		lineageTag: 8701be6c-ab90-4a4b-b296-e213bc5be9d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '28 América do Sul Vendas' =
+			
+			CALCULATE(
+			    [05 Total Venda Bruto],
+			    dLocal[continente] = "América do Sul"
+			)
+		displayFolder: B3 - America do Sul
+		lineageTag: 76669d41-58e3-434e-b152-b0906e6db310
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '29 América do Sul Clientes Positivados' =
+			
+			CALCULATE(
+			    [18 Quantidade de Clientes Positivados],
+			    dLocal[continente] = "América do Sul"
+			)
+		formatString: 0
+		displayFolder: B3 - America do Sul
+		lineageTag: bc654ea5-b3c0-4210-b856-927599c23068
+
+	measure '30 América do Sul Quantidade de Vendas' =
+			
+			CALCULATE(
+			    [11 Quantidade de Vendas],
+			    dLocal[continente] = "América do Sul"
+			)
+		formatString: 0
+		displayFolder: B3 - America do Sul
+		lineageTag: 42e1e45b-78f3-43a5-8c15-0bde5057277e
+
+	measure '31 América do Sul Receita Líquida' =
+			
+			CALCULATE(
+			    [14 Receita Liquida],
+			    dLocal[continente] = "América do Sul"
+			)
+		displayFolder: B3 - America do Sul
+		lineageTag: a20dcb3a-0b82-4d5f-a443-fa46026a8c48
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '32 Europa Vendas' =
+			
+			CALCULATE(
+			    [05 Total Venda Bruto],
+			    dLocal[continente] = "Europa"
+			)
+		displayFolder: B4 - Europa
+		lineageTag: 3a1c58f0-bdf8-458d-9a01-49d44a5a8e7d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '33 Europa Clientes Positivados' =
+			
+			CALCULATE(
+			    [18 Quantidade de Clientes Positivados],
+			    dLocal[continente] = "Europa"
+			)
+		formatString: 0
+		displayFolder: B4 - Europa
+		lineageTag: d0d9a5ad-0b76-4de2-84e0-703602590ce9
+
+	measure '34 Europa Quantidade de Vendas' =
+			
+			CALCULATE(
+			    [11 Quantidade de Vendas],
+			    dLocal[continente] = "Europa"
+			)
+		formatString: 0
+		displayFolder: B4 - Europa
+		lineageTag: 8a40b05e-778f-4183-a5f5-edbc8aa2f9fe
+
+	measure '35 Europa Receita Líquida' =
+			
+			CALCULATE(
+			    [14 Receita Liquida],
+			    dLocal[continente] = "Europa"
+			)
+		displayFolder: B4 - Europa
+		lineageTag: 669752b2-4ab6-479f-b01e-dc5c2b6183d3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Medida Switch' =
+			
+			SWITCH(
+			    TRUE(),
+			    [01 Quantidade Total] > 15, "Excelente", --Prestar atenção na sequencia da condicional
+			    [01 Quantidade Total] > 10, "Bom",
+			    [01 Quantidade Total] > 5, "Regular",
+			    "Ruim"
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: bdca4034-694f-4630-8335-c7ac0592bd06
+
+	measure '36 Classificação do Produto (Receita)' =
+			
+			SWITCH(
+			    TRUE(),
+			    [14 Receita Liquida] > 4000000, "Excelente",
+			    [14 Receita Liquida] > 3000000, "Muito Bom",
+			    [14 Receita Liquida] > 2000000, "Bom",
+			    [14 Receita Liquida] > 1000000, "Satisfatório",
+			    [14 Receita Liquida] > 700000, "Regular",
+			    [14 Receita Liquida] > 600000, "Avaliar",
+			    [14 Receita Liquida] > 400000, "Atenção",
+			    "Ruim"
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: cbe3574d-7da9-413b-8107-419ffa2c9c6d
+
+	measure '37 Visao America do Norte' =
+			
+			SWITCH(
+			    FIRSTNONBLANK(TbMedidas[Codigo],"BRT"),
+			    "BRT",[20 America do Norte Vendas],
+			    "QTC",[21 América do Norte Clientes Positivados],
+			    "QTV",[22 América do Norte Quantidade de Vendas],
+			    "LIQ",[23 América do Norte Receita Líquida]
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 858178af-54f3-485f-ab58-d68045941fe2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '38 Visao America do Sul' =
+			
+			SWITCH(
+			    FIRSTNONBLANK(TbMedidas[Codigo],"BRT"),
+			    "BRT",[28 América do Sul Vendas],
+			    "QTC",[29 América do Sul Clientes Positivados],
+			    "QTV",[30 América do Sul Quantidade de Vendas],
+			    "LIQ",[31 América do Sul Receita Líquida]
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 169df094-54d9-4eac-8e49-986b4b5d5080
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '39 Visao Europa' =
+			
+			SWITCH(
+			    FIRSTNONBLANK(TbMedidas[Codigo],"BRT"),
+			    "BRT",[32 Europa Vendas],
+			    "QTC",[33 Europa Clientes Positivados],
+			    "QTV",[34 Europa Quantidade de Vendas],
+			    "LIQ",[35 Europa Receita Líquida]
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 5bceeb7b-128c-4b40-a39a-196f83244fae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '40 Visao Oceania' =
+			
+			SWITCH(
+			    FIRSTNONBLANK(TbMedidas[Codigo],"BRT"),
+			    "BRT",[24 Oceania Vendas],
+			    "QTC",[25 Oceania Clientes Positivados],
+			    "QTV",[26 Oceania Quantidade de Vendas],
+			    "LIQ",[27 Oceania Receita Líquida]
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: bb2eb907-6e13-43ff-af2d-d1128b377ebc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '41 Top 1 Margem de Lucro (%)' =
+			VAR vTBAux =
+			    SUMMARIZE(
+			        ftvendas,
+			        dLocal[pais],
+			        "Lucro(%)",
+			        [15 Margem de Lucro(%)]
+			    )
+			RETURN
+			    MAXX(
+			        vTBAux,
+			        [Lucro(%)]
+			    )
+		formatString: 0.000%;-0.000%;0.000%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: d141ee1e-cca7-4075-a241-d70f577d5624
+
+	measure '42 Top 1 Lucro(%) America do Norte' =
+			
+			CALCULATE(
+			    [41 Top 1 Margem de Lucro (%)],
+			    dLocal[continente] = "América do Norte"
+			)
+		formatString: 0.000%;-0.000%;0.000%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 42ef886b-3dcd-4b9c-a2e5-5788150ed0ee
+
+	measure '43 Top 1 Lucro(%) Europa' =
+			
+			CALCULATE(
+			    [41 Top 1 Margem de Lucro (%)],
+			    dLocal[continente] = "Europa"
+			)
+		formatString: 0.000%;-0.000%;0.000%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 678742d5-229d-4b08-ad49-8cfb2ff85745
+
+	measure '44 Top 1 Lucro(%) Oceania' =
+			
+			CALCULATE(
+			    [41 Top 1 Margem de Lucro (%)],
+			    dLocal[continente] = "Oceania"
+			)
+		formatString: 0.000%;-0.000%;0.000%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 57c7e47b-eb31-4451-9740-cfac84d9d2f1
+
+	measure '45 Top 1 Lucro(%) America do Sul' =
+			
+			CALCULATE(
+			    [41 Top 1 Margem de Lucro (%)],
+			    dLocal[continente] = "América do Sul"
+			)
+		formatString: 0.000%;-0.000%;0.000%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: ab9f770f-821a-494d-962e-0706b67e8dcf
+
+	measure '46 Visão Geral' =
+			
+			SWITCH(
+			    FIRSTNONBLANK(TbMedidas[Codigo], "BRT"),
+			    "BRT",[05 Total Venda Bruto],
+			    "QTC",[18 Quantidade de Clientes Positivados],
+			    "QTV",[11 Quantidade de Vendas],
+			    "LIQ",[14 Receita Liquida]
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 1ec79f5b-4dff-4cc6-bc62-830b1f405cbe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '47 Qtde Paises VALUES' =
+			
+			COUNTROWS(
+			    VALUES(dLocal[pais])
+			)
+		formatString: 0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: b62cefa9-2adc-4cc9-8725-ae6543212b7d
+
+	measure '48 Qtde Paises ALL' =
+			
+			var vTbAll = ALL(dLocal[pais])
+			
+			RETURN
+			COUNTROWS(vTbAll)
+		formatString: 0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: e82b18cd-b95a-418c-b6d9-f3b95ec74460
+
+	measure '49 Faturamento Bruto Total' =
+			CALCULATE(
+			    [05 Total Venda Bruto],
+			    REMOVEFILTERS(dVendedor)
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 07a3be8f-d5b8-484b-ad83-91fdc98edd07
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '50 Valor Bruto (%)' =
+			
+			DIVIDE(
+			    [05 Total Venda Bruto],
+			    [49 Faturamento Bruto Total],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 52a10431-b531-4015-8562-56fb0662edfe
+
+	measure 'SE Receita Liqu. Pais (%)ALLSELECTED' =
+			
+			VAR vPaisSelecionado =
+			CALCULATE(
+			   [14 Receita Liquida],
+			   ALLSELECTED(dLocal[pais]),
+			   ALL(dLocal[continente])
+			)
+			
+			RETURN
+			
+			       DIVIDE(
+			
+			           [14 Receita Liquida],
+			           vPaisSelecionado,
+			           0
+			       )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 22750f90-d934-42cb-8f44-d514f05cc37f
+
+	measure '51 Ranking Gerentes' =
+			
+			
+			VAR vTbGerentes = ALL(dVendedor[gerente])
+			
+			RETURN
+			    RANKX(
+			        vTbGerentes,
+			        [05 Total Venda Bruto]
+			    )
+		formatString: 0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 31735ccd-bc72-41c2-b658-8e8189b60d66
+
+	/// Frete rateado das vendas de clientes com classificacao "A". Mesmo resultado do SUMX(FILTER(fVendas, RELATED(dCliente[Classificacao]) = "A"), [02 Frete Total]) do modelo antigo, sem iterar linha a linha.
+	measure '52 Frete Clientes A' =
+			
+			CALCULATE(
+			    [02 Frete Total],
+			    dCliente[classificacao] = "A"
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: afbd62c8-82b2-4456-9863-0bf5dd203784
+
+	measure '53 Faturamento TOP1' =
+			
+			
+			var TbGerente = ALL(dVendedor[gerente])
+			
+			RETURN
+			
+			CALCULATE(
+			    [05 Total Venda Bruto],
+			    FILTER(
+			        TbGerente,
+			        [51 Ranking Gerentes] = 1
+			    )
+			)
+		formatString: 0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: a9e5d50c-ce14-40b2-8865-002bbcfc93eb
+
+	measure '54 Faturamento TOP2' =
+			
+			
+			var TbGerente = ALL(dVendedor[gerente])
+			
+			RETURN
+			
+			CALCULATE(
+			    [05 Total Venda Bruto],
+			    FILTER(
+			        TbGerente,
+			        [51 Ranking Gerentes] = 2
+			    )
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: e8e8cea6-b028-4011-a78a-5ea12b6feca0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '55 Faturamento TOP3' =
+			
+			
+			var TbGerente = ALL(dVendedor[gerente])
+			
+			RETURN
+			
+			CALCULATE(
+			    [05 Total Venda Bruto],
+			    FILTER(
+			        TbGerente,
+			        [51 Ranking Gerentes] = 3
+			    )
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 57e4ad26-d3c4-4fe7-826f-ac78a4454050
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SE Faturamento TOP1' =
+			
+			
+			FILTER(
+			    ALL(dVendedor[gerente]),
+			    [51 Ranking Gerentes] = 1
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 6bf2f033-f388-4aac-9421-caf3ab632432
+
+	measure '56 Rank URL Gerente' =
+			
+			RANKX(
+			    ALL(dVendedor[gerente_url]),
+			    [05 Total Venda Bruto]
+			)
+		formatString: 0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 5dff586f-0423-47ec-beb3-176f188b53cd
+
+	measure '57 Vendas Ano Atual' =
+			
+			VAR vAnoAtual =
+			    MAX(
+			        dCalendario[Ano]
+			    )
+			RETURN
+			    CALCULATE(
+			        [05 Total Venda Bruto],
+			        dCalendario[Ano] = vAnoAtual
+			    )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: b45322b0-e19e-416a-b943-e48bd7c13f8c
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '58 Meta do Ano' =
+			
+			
+			VAR vMetaAnoAtual =
+			 MAX(
+			    dCalendario[Ano]
+			 )
+			
+			 RETURN
+			    CALCULATE(
+			        SUM(ftmetas[valor]),
+			        dCalendario[Ano] = vMetaAnoAtual
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: edf28c8d-6024-4268-9a4d-f870e0d364fa
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '59 Variação da Meta' =
+			
+			[57 Vendas Ano Atual] - [58 Meta do Ano]
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 9f3ab193-f831-42c0-8a14-2118c4fc5012
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '60 Variação da Meta (%)' =
+			
+			DIVIDE(
+			    [59 Variação da Meta], --VENDAS - META
+			    [58 Meta do Ano],0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 3506797d-bc3e-49d9-bbe8-79cae0bd65c0
+
+	measure '61 Vendas Ano Anterior' =
+			
+			VAR vVendas =
+			    CALCULATE(
+			        [57 Vendas Ano Atual],
+			        DATEADD(dCalendario[Data],-1,YEAR)
+			    )
+			RETURN
+			
+			IF(
+			    ISBLANK(vVendas),0,vVendas
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: a8fc0d8b-feaa-44a0-8935-4297ee7aecd2
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '62 Variação Faturamento (%)' =
+			
+			DIVIDE(
+			   ([57 Vendas Ano Atual] - [61 Vendas Ano Anterior]),
+			   [61 Vendas Ano Anterior],
+			   0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: ff11ad36-8ce4-486f-8764-be6ed01ededd
+
+	measure 'SE Ano Selecionado' =
+			
+			VAR vAnoAtual =
+			    MAX(
+			        dCalendario[Ano]
+			    )
+			RETURN
+			SELECTEDVALUE(
+			    dCalendario[Ano],
+			    vAnoAtual
+			)
+		formatString: 0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: ff1fe0a3-03c1-4ef1-9626-479c75f5f332
+
+	measure 'SE Ano Anterior' =
+			
+			[SE Ano Selecionado] -1
+		formatString: 0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 4e286f10-da2a-4c59-93ea-f4a9efb2cf08
+
+	measure '63 Total Faturamento Bruto' =
+			
+			CALCULATE(
+			    [05 Total Venda Bruto],
+			    USERELATIONSHIP(
+			        ftvendas[data_faturamento],
+			        dCalendario[Data]
+			    )
+			)* -1
+		formatString: "R$"\ #,0.00;  "R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 4517b9fa-03a8-41de-88f6-2e296fd64dc8
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure '64 Receita Líquida PY' =
+			
+			CALCULATE(
+			    [14 Receita Liquida],
+			    SAMEPERIODLASTYEAR(dCalendario[Data])
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 55acba03-7c71-493d-86e8-0a3c63936e23
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '65 Receita Líquida YoY' =
+			
+			[14 Receita Liquida] - [64 Receita Líquida PY]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: acaf3e4c-5fcd-4ca0-bda2-0a7a696224e9
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '66 Receita Líquida YoY(%)' =
+			
+			DIVIDE(
+			    [65 Receita Líquida YoY],
+			    [64 Receita Líquida PY],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: a5e5dfa0-f24a-42f3-afdf-4d3601481bbe
+
+	measure '67 Receita Liquida Total Geral' =
+			
+			CALCULATE(
+			    [14 Receita Liquida],
+			    ALL(dCalendario)
+			)
+			
+			
+			
+			
+			/*VAR vRCall =
+			    CALCULATE(
+			        [14 Receita Liquida],
+			        ALL(dCalendario)
+			    )
+			RETURN
+			    DIVIDE(
+			        [14 Receita Liquida],
+			        vRCall,
+			        0
+			    )*/
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: b9c0ee58-3c7d-47a4-848a-0cbd48d9d0fc
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '68 Variação Receita Líquida Total (%)' =
+			
+			DIVIDE(
+			    [14 Receita Liquida],
+			    [67 Receita Liquida Total Geral],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 9d1bacd7-30fa-414c-89d6-c6d66a6f6585
+
+	measure '69 Receita Líquida Total do Ano' =
+			
+			CALCULATE(
+			    [14 Receita Liquida],
+			    ALL(dCalendario[Mês])
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 4f634811-1916-4ee4-a706-14c5cac82ecf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '70 Variação Receita Líquida Total no Ano' =
+			
+			DIVIDE(
+			    [14 Receita Liquida],
+			    [69 Receita Líquida Total do Ano],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 68616864-d934-478e-a4d2-9021014bc28d
+
+	measure '71 Receita Líquida Acumulada' =
+			
+			CALCULATE(
+			    [14 Receita Liquida],
+			    DATESYTD(dCalendario[Data])
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 7b8a1af1-6992-45cc-be9c-60b7351203cc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '72 Receita Anual Líquida Acumulada' =
+			
+			TOTALYTD(
+			    [14 Receita Liquida],
+			    dCalendario[Data]
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 21631402-acfa-44ea-a35a-e8f6eed26120
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '73 Receita Líquida Acumulada' =
+			
+			CALCULATE(
+			    [14 Receita Liquida],
+			    DATESBETWEEN(
+			        dCalendario[Data],
+			        BLANK(),
+			        MAX(dCalendario[Data])
+			    )
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 52ff9662-245e-48c4-b354-f972efd99314
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '74 Acumulado Móvel 3M' =
+			
+			CALCULATE(
+			    [14 Receita Liquida],
+			    DATESINPERIOD(
+			        dCalendario[Data],
+			        MAX(dCalendario[Data]),
+			        -3,
+			        MONTH
+			    )
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 54b745be-a00f-4340-8424-3729cf6d1ac4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '75 SIM Venda Bruta' =
+			
+			[05 Total Venda Bruto] *
+			(1 + [Valor SIMQuantidade]) * (1 + [Valor SIMPreço])
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: d123b5c9-d43e-4d3f-b9ad-3d3510996755
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '76 SIM Variação Venda' =
+			
+			[75 SIM Venda Bruta] - [05 Total Venda Bruto]
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 5487f10b-9436-4fc2-8631-ce6feaf2b8dc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '77 SIM Custos' =
+			
+			[07 Total do Custo] *
+			(1 + [Valor SIMQuantidade]) * (1+ [Valor SIMCustos])
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: e40bccf8-32e4-485d-8863-3ee49ac10857
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '78 SIM Variação Custos' =
+			
+			[77 SIM Custos] - [07 Total do Custo]
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 6d7fb51c-f32f-421e-a814-9f86262c6191
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '79 SIM Frete' =
+			
+			[02 Frete Total] *(1 + [Valor SIMFrete])
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: b6d6f2cc-3904-44c3-abf1-43435ea77bfa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '80 SIM Variação Frete' =
+			
+			
+			[79 SIM Frete] - [02 Frete Total]
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 835388f0-e6b1-48ff-b1b1-9a1dd20858a2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '81 SIM Descontos' =
+			
+			[13 Total Desconto] * (1* [Valor SIMDesconto])
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 99952fab-8f14-433d-afeb-3fd4af11c567
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '82 SIM Variação Descontos' =
+			
+			[81 SIM Descontos] - [13 Total Desconto]
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: cf14c547-7b41-44c8-a434-bfa22be3bdbc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '83 SIM Receita Liquida' =
+			
+			[75 SIM Venda Bruta] -
+			([79 SIM Frete] + [77 SIM Custos] + [81 SIM Descontos])
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 3bcd3927-2944-4645-9a85-d1728854cb76
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '84 SIM Variação da Receita' =
+			
+			[83 SIM Receita Liquida] - [14 Receita Liquida]
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 18c43ae4-f16f-4bd9-95ca-2d8f5ad5c39d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '85 SIM Margem de Lucro (%)' =
+			
+			DIVIDE(
+			    [83 SIM Receita Liquida],
+			    [75 SIM Venda Bruta],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: a46b6a05-6c59-48e4-a270-563e8291d1f0
+
+	measure '86 SIM Variacao Receita (%)' =
+			
+			DIVIDE(
+			    [83 SIM Receita Liquida],
+			    ABS([14 Receita Liquida]),
+			    0
+			) -1
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: e651ad27-aab5-4004-b3e0-ff6e38dff9d0
+
+	measure '87 KPI Receita' =
+			
+			SWITCH(
+			    TRUE(),
+			    [86 SIM Variacao Receita (%)] > 0.000000001 ,"🟢",
+			    [86 SIM Variacao Receita (%)] > -0.000000001 ,"🔴",
+			    "🟣"
+			)
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: bb45d386-cab0-4eab-85fc-a15ae2da95ed
+
+	measure '88 Cross Número de Vendas' =
+			VAR TbVendas = VALUES(ftvendas[nota_fiscal])
+			VAR TbVendasAux =
+			    CALCULATETABLE(
+			        VALUES(ftvendas[nota_fiscal]),
+			        REMOVEFILTERS(dProduto),
+			        TREATAS(
+			            VALUES(AuxSubcategoria[subcategoria]),
+			            dProduto[subcategoria]
+			        )
+			    )
+			VAR TbInter = INTERSECT(TbVendas, TbVendasAux)
+			VAR vResultado = COUNTROWS(TbInter)
+			RETURN
+			    IF(
+			        SELECTEDVALUE(dProduto[subcategoria]) <> SELECTEDVALUE(AuxSubcategoria[subcategoria]),
+			        vResultado,
+			        BLANK()
+			    )
+		formatString: 0
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 00f496d7-949a-450b-a6a5-f18b2981db45
+
+	measure '89 Cross Variacao (%)' =
+			
+			
+			DIVIDE(
+			    [88 Cross Número de Vendas],
+			    [11 Quantidade de Vendas],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: A1 - Medidas Gerais
+		lineageTag: 9ae97a2b-fef5-48a9-8821-75f78ddcda93
+
+	measure '90 Cross Sell Janeiro' =
+			
+			CALCULATE(
+			    [88 Cross Número de Vendas],
+			    dCalendario[Nome do Mês] = "Janeiro"
+			)
+		formatString: 0
+		displayFolder: B5 - Cross Sell Anual
+		lineageTag: 305352a4-63ac-4918-bc72-a8e1926e0040
+
+	measure '91 Cross Sell Fevereiro' =
+			
+			CALCULATE(
+			    [88 Cross Número de Vendas],
+			    dCalendario[Nome do Mês] = "Fevereiro"
+			)
+		formatString: 0
+		displayFolder: B5 - Cross Sell Anual
+		lineageTag: ca1362cd-61c0-4682-a267-be8eca4e56cb
+
+	measure '92 Cross Sell Março' =
+			
+			CALCULATE(
+			    [88 Cross Número de Vendas],
+			    dCalendario[Nome do Mês] = "Março"
+			)
+		formatString: 0
+		displayFolder: B5 - Cross Sell Anual
+		lineageTag: 470525a3-87c5-4390-b78f-5e9b2a18dd05
+
+	measure '93 Cross Sell Abril' =
+			
+			CALCULATE(
+			    [88 Cross Número de Vendas],
+			    dCalendario[Nome do Mês] = "Abril"
+			)
+		formatString: 0
+		displayFolder: B5 - Cross Sell Anual
+		lineageTag: c4a64544-4d4a-4b81-98c5-e43050e7adae
+
+	measure '94 Cross Sell Maio' =
+			
+			CALCULATE(
+			    [88 Cross Número de Vendas],
+			    dCalendario[Nome do Mês] = "Maio"
+			)
+		formatString: 0
+		displayFolder: B5 - Cross Sell Anual
+		lineageTag: feb7e1ae-52f3-4ec6-b6d4-bf4d25a5cd2b
+
+	measure '95 Cross Sell Junho' =
+			
+			CALCULATE(
+			    [88 Cross Número de Vendas],
+			    dCalendario[Nome do Mês] = "Junho"
+			)
+		formatString: 0
+		displayFolder: B5 - Cross Sell Anual
+		lineageTag: bd830cb8-3d99-446b-89a7-76d8e3eed96e
+
+	measure '96 Cross Sell Julho' =
+			
+			CALCULATE(
+			    [88 Cross Número de Vendas],
+			    dCalendario[Nome do Mês] = "Julho"
+			)
+		formatString: 0
+		displayFolder: B5 - Cross Sell Anual
+		lineageTag: ab5beff0-e6d5-4562-86e2-7d7f8fa810a0
+
+	measure '97 Cross Sell Agosto' =
+			
+			CALCULATE(
+			    [88 Cross Número de Vendas],
+			    dCalendario[Nome do Mês] = "Agosto"
+			)
+		formatString: 0
+		displayFolder: B5 - Cross Sell Anual
+		lineageTag: 533fe41b-e2ea-4916-badd-b1fea542581d
+
+	measure '98 Cross Sell Setembro' =
+			
+			CALCULATE(
+			    [88 Cross Número de Vendas],
+			    dCalendario[Nome do Mês] = "Setembro"
+			)
+		formatString: 0
+		displayFolder: B5 - Cross Sell Anual
+		lineageTag: 405cfd40-1f62-4650-9cc3-d8d93b04ae53
+
+	measure '99 Cross Sell Outubro' =
+			
+			CALCULATE(
+			    [88 Cross Número de Vendas],
+			    dCalendario[Nome do Mês] = "Outubro"
+			)
+		formatString: 0
+		displayFolder: B5 - Cross Sell Anual
+		lineageTag: ceaadd40-1c63-4f9d-96cb-c3df8cb25420
+
+	measure '100 Cross Sell Novembro' =
+			
+			CALCULATE(
+			    [88 Cross Número de Vendas],
+			    dCalendario[Nome do Mês] = "Novembro"
+			)
+		formatString: 0
+		displayFolder: B5 - Cross Sell Anual
+		lineageTag: d94e788e-ede3-4132-8b47-ca460351724c
+
+	measure '101 Cross Sell Dezembro' =
+			
+			CALCULATE(
+			    [88 Cross Número de Vendas],
+			    dCalendario[Nome do Mês] = "Dezembro"
+			)
+		formatString: 0
+		displayFolder: B5 - Cross Sell Anual
+		lineageTag: 2128210b-0443-4080-bdb5-461d4f3ea857
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

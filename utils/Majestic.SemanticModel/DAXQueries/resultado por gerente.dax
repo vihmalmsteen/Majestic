@@ -1,0 +1,16 @@
+// 2.11. resultado por gerente
+
+EVALUATE
+SELECTCOLUMNS(
+    SUMMARIZECOLUMNS(
+        dVendedor[gerente],
+        "vend", DISTINCTCOUNT(ftvendas[id_vendedor]),
+        "bruto", [05 Total Venda Bruto],
+        "desc", [13 Total Desconto]
+    ),
+    "gerente", dVendedor[gerente],
+    "vendedores_ativos", [vend],
+    "receita_mi", ROUND(([bruto] - [desc]) / 1000000, 2),
+    "receita_por_vendedor_mil", ROUND(DIVIDE([bruto] - [desc], [vend]) / 1000, 0)
+)
+ORDER BY [receita_mi] DESC

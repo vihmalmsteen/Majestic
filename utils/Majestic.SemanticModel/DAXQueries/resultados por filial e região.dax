@@ -1,0 +1,22 @@
+// 2.8. por filial e região
+
+EVALUATE
+VAR TotalReceita = [05 Total Venda Bruto] - [13 Total Desconto]
+RETURN
+    SELECTCOLUMNS(
+        SUMMARIZECOLUMNS(
+            dFilial[filial],
+            dFilial[regiao],
+            "@notas", [11 Quantidade de Vendas],
+            "@bruto", [05 Total Venda Bruto],
+            "@desc", [13 Total Desconto],
+            "@custo", [07 Total do Custo]
+        ),
+        "filial", dFilial[filial],
+        "regiao", dFilial[regiao],
+        "notas", [@notas],
+        "receita_mi", ROUND(([@bruto] - [@desc]) / 1000000, 2),
+        "pct_receita", ROUND(100 * DIVIDE([@bruto] - [@desc], TotalReceita), 1),
+        "margem_pct", ROUND(100 * DIVIDE([@bruto] - [@desc] - [@custo], [@bruto] - [@desc]), 1)
+    )
+ORDER BY [receita_mi] DESC

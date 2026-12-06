@@ -1,0 +1,59 @@
+table dLocal
+	lineageTag: 2cad4b03-e89c-4751-a469-e9dbcbd3c465
+
+	column cidade
+		dataType: string
+		lineageTag: 19782482-df27-4812-8d6e-e5bacdd9845b
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column pais
+		dataType: string
+		lineageTag: efda9198-9890-4a45-8b82-bb05a322cf36
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column continente
+		dataType: string
+		lineageTag: d5c314ed-7817-4ef8-8613-d383b0ffc3a6
+		dataCategory: Continent
+		summarizeBy: none
+		sourceColumn: continente
+
+		annotation SummarizationSetBy = Automatic
+
+	column bandeira_url
+		dataType: string
+		lineageTag: 4efa0460-c700-49b5-a807-2db39da7aa39
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: bandeira_url
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dLocal = m
+		mode: import
+		source =
+				let
+				  // Google Drive bloqueia uc?id= em pedidos de imagem vindos de outro site (o caso do Power BI);
+				  // lh3.googleusercontent.com/d/<id> entrega o mesmo arquivo. Outros hosts passam sem alteracao.
+				  Imagem = (u as nullable text) as nullable text =>
+				    if u <> null and Text.StartsWith(u, "https://drive.google.com/uc?id=")
+				    then "https://lh3.googleusercontent.com/d/" & Text.AfterDelimiter(u, "id=")
+				    else u,
+				  Origem = stgVendas,
+				  Colunas = Table.SelectColumns(Origem, {"cidade_cliente", "pais_cliente", "continente_cliente", "bandeira_url"}),
+				  Distintas = Table.Distinct(Colunas),
+				  Renomeadas = Table.RenameColumns(Distintas, {{"cidade_cliente", "cidade"}, {"pais_cliente", "pais"}, {"continente_cliente", "continente"}}),
+				  Bandeira = Table.TransformColumns(Renomeadas, {{"bandeira_url", Imagem, type text}})
+				in
+				  Bandeira
+
+	annotation PBI_ResultType = Table
+

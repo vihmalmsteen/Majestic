@@ -1,0 +1,23 @@
+table dPagamento
+	lineageTag: 442e5729-c007-4ddc-9618-dfa58de3317f
+
+	column forma_pgto
+		dataType: string
+		lineageTag: c093d48d-975b-43c7-aeeb-2169c3d11cdb
+		summarizeBy: none
+		sourceColumn: forma_pgto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dPagamento = m
+		mode: import
+		source =
+				let
+				  Origem = stgVendas,
+				  Colunas = Table.SelectColumns(Origem, {"forma_pgto"}),
+				  Distintas = Table.Distinct(Colunas)
+				in
+				  Distintas
+
+	annotation PBI_ResultType = Table
+

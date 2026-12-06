@@ -1,0 +1,13 @@
+// 1.1. volume e período
+EVALUATE
+ROW(
+	"itens",[12 Quantidade de Itens de Venda],
+	"notas",[11 Quantidade de Vendas],
+	"clientes_ativos",DISTINCTCOUNT(ftvendas[id_vendedor]),
+	"vendedores",[18 Quantidade de Clientes Positivados],
+	"produtos",DISTINCTCOUNT(ftvendas[produto]),
+	"pedido_ini",MIN(ftvendas[data_pedido]),
+	"pedido_fim",MAX(ftvendas[data_pedido]),
+	"fat_ini",MIN(ftvendas[data_faturamento]),
+	"fat_fim",MAX(ftvendas[data_faturamento])
+	)

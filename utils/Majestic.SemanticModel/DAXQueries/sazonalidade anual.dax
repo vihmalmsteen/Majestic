@@ -1,0 +1,13 @@
+// 2.2. sazonalidade: receita líquida (mi) por mês do ano x ano
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    dCalendario[Mês],
+    "2015", ROUND(CALCULATE([05 Total Venda Bruto] - [13 Total Desconto], dCalendario[Ano] = 2015) / 1000000, 2),
+    "2016", ROUND(CALCULATE([05 Total Venda Bruto] - [13 Total Desconto], dCalendario[Ano] = 2016) / 1000000, 2),
+    "2017", ROUND(CALCULATE([05 Total Venda Bruto] - [13 Total Desconto], dCalendario[Ano] = 2017) / 1000000, 2),
+    "2018", ROUND(CALCULATE([05 Total Venda Bruto] - [13 Total Desconto], dCalendario[Ano] = 2018) / 1000000, 2),
+    "2019", ROUND(CALCULATE([05 Total Venda Bruto] - [13 Total Desconto], dCalendario[Ano] = 2019) / 1000000, 2),
+    "2020", ROUND(CALCULATE([05 Total Venda Bruto] - [13 Total Desconto], dCalendario[Ano] = 2020) / 1000000, 2)
+)
+ORDER BY dCalendario[Mês]

@@ -1,0 +1,19 @@
+table AuxSubcategoria
+	lineageTag: d3df6b1f-5665-462b-91a4-338c49727bcc
+
+	column subcategoria
+		dataType: string
+		lineageTag: 4744f3a8-91b9-4cb7-8e3e-402d87ed525e
+		summarizeBy: none
+		sourceColumn: [subcategoria]
+
+	partition AuxSubcategoria = calculated
+		mode: import
+		source =
+				DISTINCT(
+				    SELECTCOLUMNS(
+				        dProduto,
+				        "subcategoria", dProduto[subcategoria]
+				    )
+				)
+

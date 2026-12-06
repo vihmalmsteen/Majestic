@@ -1,0 +1,19 @@
+// 4.6. valores de meta idênticos em linhas diferentes
+
+EVALUATE
+FILTER(
+    ADDCOLUMNS(
+        VALUES(ftmetas[valor]),
+        "ocorrencias", CALCULATE(COUNTROWS(ftmetas)),
+        "onde", CALCULATE(
+            CONCATENATEX(
+                ftmetas,
+                FORMAT(ftmetas[mes], "yyyy-MM") & "/filial " & ftmetas[id_filial],
+                ", ",
+                ftmetas[mes], ASC
+            )
+        )
+    ),
+    [ocorrencias] > 1
+)
+ORDER BY ftmetas[valor]

@@ -1,0 +1,18 @@
+// 2.9. resultados por forma de pagamento (nível da nota)
+
+EVALUATE
+VAR TotalReceita = [05 Total Venda Bruto] - [13 Total Desconto]
+RETURN
+    SELECTCOLUMNS(
+        SUMMARIZECOLUMNS(
+            dPagamento[forma_pgto],
+            "@notas", [11 Quantidade de Vendas],
+            "@bruto", [05 Total Venda Bruto],
+            "@desc", [13 Total Desconto]
+        ),
+        "forma_pagamento", dPagamento[forma_pgto],
+        "notas", [@notas],
+        "receita_mi", ROUND(([@bruto] - [@desc]) / 1000000, 2),
+        "pct_receita", ROUND(100 * DIVIDE([@bruto] - [@desc], TotalReceita), 1)
+    )
+ORDER BY [receita_mi] DESC

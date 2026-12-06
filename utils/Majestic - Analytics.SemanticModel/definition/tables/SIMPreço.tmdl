@@ -1,0 +1,26 @@
+table SIMPreço
+	lineageTag: 46a78200-cf5a-49f8-a0f8-5830ad06d5e0
+
+	measure 'Valor SIMPreço' = SELECTEDVALUE('SIMPreço'[SIMPreço], 0)
+		formatString: 0%;-0%;0%
+		lineageTag: d2f65c8b-15cb-40e9-8534-47372afb9f71
+
+	column SIMPreço
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8812f508-3680-45ac-ad82-fa0853ec393f
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition SIMPreço = calculated
+		mode: import
+		source = GENERATESERIES(-1, 1, 0.02)
+
+	annotation PBI_Id = 5ad9a8f50fc54ebe929ec2ba5366d2e2
+

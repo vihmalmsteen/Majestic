@@ -1,0 +1,18 @@
+// 2.10. tipo de cliente x classificação
+
+EVALUATE
+  SELECTCOLUMNS(
+    SUMMARIZECOLUMNS(
+        dCliente[tipo_cliente],
+        dCliente[classificacao],
+        "cli",[18 Quantidade de Clientes Positivados],
+        "bruto",[05 Total Venda Bruto],
+        "desc",[13 Total Desconto]
+        ),
+        "tipo_cliente",dCliente[tipo_cliente],
+        "classificacao",dCliente[classificacao],
+        "clientes_ativos",[cli],
+        "receita_mi",ROUND(([bruto]-[desc])/1000000,2),
+        "receita_por_cliente",ROUND(DIVIDE([bruto]-[desc],[cli]),0)
+        )
+        ORDER BY [tipo_cliente],[classificacao]

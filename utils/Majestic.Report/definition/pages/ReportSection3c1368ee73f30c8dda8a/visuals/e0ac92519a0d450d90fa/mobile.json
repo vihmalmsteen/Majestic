@@ -1,0 +1,34 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.8.0/schema.json",
+  "objects": {
+    "general": [
+      {
+        "properties": {
+          "paragraphs": [
+            {
+              "textRuns": [
+                {
+                  "value": "Análise Vendedores",
+                  "textStyle": {
+                    "fontWeight": "bold",
+                    "fontSize": "16pt",
+                    "color": "#1F2D3D",
+                    "fontFamily": "Segoe UI Semibold"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "position": {
+    "x": 6,
+    "y": 0,
+    "z": 1000,
+    "height": 48,
+    "width": 308,
+    "tabOrder": 1000
+  }
+}

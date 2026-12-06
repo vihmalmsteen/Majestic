@@ -1,0 +1,50 @@
+table ftmetas
+	lineageTag: a8f54846-6003-47a2-964e-736a14faacfd
+
+	column id_filial
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a02cbad4-81d8-4c3e-adea-94e8f51ca489
+		summarizeBy: sum
+		sourceColumn: id_filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1a3a6c7f-20d1-4cf1-a08a-9416d636f6ad
+		summarizeBy: none
+		sourceColumn: mes
+
+		variation Variação
+			isDefault
+			relationship: 005e955e-236f-47f8-ba9e-2874e11c78cc
+			defaultHierarchy: LocalDateTable_2104462a-cdbe-48ed-a7dd-55e34042e6ad.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valor
+		dataType: double
+		lineageTag: df3e126b-c4ef-476b-a3a9-9c672e222ac4
+		summarizeBy: sum
+		sourceColumn: valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ftmetas = m
+		mode: import
+		source =
+				let
+				  Origem = stgMetas,
+				  Fato = Table.SelectColumns(Origem, {"id_filial", "mes", "valor"})
+				in
+				  Fato
+
+	annotation PBI_ResultType = Table
+

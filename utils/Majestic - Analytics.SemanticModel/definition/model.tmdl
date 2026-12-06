@@ -1,0 +1,38 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dCliente","dFilial","dLocal","dPagamento","dProduto","dVendedor","fVendas","dCalendario","AuxFrete","fMetas","Medidas","AuxDesconto","TbMedidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_ed28af5a-ea65-4f94-9c92-c59e17f04ac8
+ref table dCliente
+ref table dFilial
+ref table dLocal
+ref table dPagamento
+ref table dProduto
+ref table dVendedor
+ref table fVendas
+ref table dCalendario
+ref table LocalDateTable_a0b048c7-451e-4860-9d28-6456c01efb40
+ref table AuxFrete
+ref table fMetas
+ref table Medidas
+ref table AuxDesconto
+ref table TbMedidas
+ref table SIMQuantidade
+ref table SIMPreço
+ref table SIMFrete
+ref table SIMCustos
+ref table SIMDesconto
+ref table 'Aux Produto'
+
+ref cultureInfo pt-BR
+

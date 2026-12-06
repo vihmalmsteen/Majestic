@@ -1,0 +1,72 @@
+table dCliente
+	lineageTag: 3277a628-593f-4b83-b7bf-1587ee3410f1
+
+	column idCliente
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d4e6637f-d626-4966-8177-d217e98d112f
+		summarizeBy: none
+		sourceColumn: idCliente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: 5a58c0e1-16f3-4ba2-bf2a-1e6fb54271ba
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: acfee315-dbf3-4f8f-b338-b4a07ff6c3e8
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Media de Alunos'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d00c99e-f607-4b6c-a721-9dceadba54d5
+		summarizeBy: sum
+		sourceColumn: Media de Alunos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificacao
+		dataType: string
+		lineageTag: 0ab027df-62a9-44b9-a88e-dbd3edbedff4
+		summarizeBy: none
+		sourceColumn: Classificacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column idCidade
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0e6bedad-f8a2-46d1-8b58-a34a144d0eaa
+		summarizeBy: none
+		sourceColumn: idCidade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCliente = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\everton.enrico\OneDrive\Power BI Microsoft\ESTUDOS - Master DAX - Mafra\Dados\Majestic Exportadora Mini.xlsx"), null, true),
+				    dCliente_Table = Fonte{[Item="dCliente",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(dCliente_Table,{{"idCliente", Int64.Type}, {"Nome", type text}, {"Tipo", type text}, {"Media de Alunos", Int64.Type}, {"Classificacao", type text}, {"idCidade", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,66 @@
+table dProduto
+	lineageTag: de437920-2354-48d2-8671-fd4652c646ce
+
+	column produto
+		dataType: string
+		lineageTag: 47a97dfa-d7ef-476e-8858-5097acd28a2a
+		summarizeBy: none
+		sourceColumn: produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: 86d37aac-1715-4f64-9f2f-a74b39426ed8
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategoria
+		dataType: string
+		lineageTag: 84d39fd2-6656-4fd8-9aa8-efe41e83505a
+		summarizeBy: none
+		sourceColumn: subcategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategoria_url
+		dataType: string
+		lineageTag: 12b492fa-e535-4849-82a4-e88d857dcc1b
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: subcategoria_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_unitario
+		dataType: double
+		isHidden
+		lineageTag: 4aa78d85-c2a2-4981-a714-bf1fb97bcbab
+		summarizeBy: none
+		sourceColumn: valor_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_unitario
+		dataType: double
+		isHidden
+		lineageTag: 66b6b3d5-5dad-47bd-b57e-005f137a16f0
+		summarizeBy: none
+		sourceColumn: custo_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dProduto = m
+		mode: import
+		source =
+				let
+				  Origem = stgVendas,
+				  Colunas = Table.SelectColumns(Origem, {"produto", "categoria", "subcategoria", "subcategoria_url", "valor_unitario", "custo_unitario"}),
+				  Distintos = Table.Distinct(Colunas)
+				in
+				  Distintos
+
+	annotation PBI_ResultType = Table
+

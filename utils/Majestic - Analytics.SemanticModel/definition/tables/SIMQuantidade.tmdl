@@ -1,0 +1,26 @@
+table SIMQuantidade
+	lineageTag: d2c022a9-9cec-4d0f-9c80-c7e78c3f7e4e
+
+	measure 'Valor SIMQuantidade' = SELECTEDVALUE('SIMQuantidade'[SIMQuantidade], 0)
+		formatString: 0%;-0%;0%
+		lineageTag: ac5dcf08-2b5c-461b-8c16-947e8d30a1ca
+
+	column SIMQuantidade
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e6f99087-aa3d-4c4e-a435-4758e8c9274a
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition SIMQuantidade = calculated
+		mode: import
+		source = GENERATESERIES(-1, 1, 0.02)
+
+	annotation PBI_Id = 3946e29be45f4576aac20222aa454841
+

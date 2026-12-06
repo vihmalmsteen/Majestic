@@ -1,0 +1,24 @@
+// 2.4. 8 produtos com menor margem
+
+EVALUATE
+VAR Base =
+    SUMMARIZECOLUMNS(
+        dProduto[produto],
+        dProduto[categoria],
+        dProduto[valor_unitario],
+        dProduto[custo_unitario],
+        "@bruto", [05 Total Venda Bruto],
+        "@desc", [13 Total Desconto],
+        "@custo", [07 Total do Custo]
+    )
+RETURN
+    SELECTCOLUMNS(
+        TOPN(8, Base, DIVIDE([@bruto] - [@desc] - [@custo], [@bruto] - [@desc]), ASC),
+        "produto", dProduto[produto],
+        "categoria", dProduto[categoria],
+        "valor_unitario", dProduto[valor_unitario],
+        "custo_unitario", dProduto[custo_unitario],
+        "margem_pct", ROUND(100 * DIVIDE([@bruto] - [@desc] - [@custo], [@bruto] - [@desc]), 1),
+        "receita_mi", ROUND(([@bruto] - [@desc]) / 1000000, 2)
+    )
+ORDER BY [margem_pct]

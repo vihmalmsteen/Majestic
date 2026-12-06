@@ -1,0 +1,9 @@
+// 4.3. produtos com custo maior que o valor de venda
+
+EVALUATE
+SELECTCOLUMNS(
+    FILTER(dProduto, dProduto[custo_unitario] > dProduto[valor_unitario]),
+    "produto", dProduto[produto],
+    "valor_unitario", dProduto[valor_unitario],
+    "custo_unitario", dProduto[custo_unitario]
+)

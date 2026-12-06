@@ -1,0 +1,17 @@
+// 4.1. notas (checkouts) com mais de um cliente / vendedor / filial
+
+EVALUATE
+VAR Notas =
+    SUMMARIZECOLUMNS(
+        ftvendas[nota_fiscal],
+        "clientes", DISTINCTCOUNT(ftvendas[cliente]),
+        "vendedores", DISTINCTCOUNT(ftvendas[id_vendedor]),
+        "filiais", DISTINCTCOUNT(ftvendas[id_filial])
+    )
+RETURN
+    ROW(
+        "notas_com_varios_clientes", COUNTROWS(FILTER(Notas, [clientes] > 1)),
+        "notas_com_varios_vendedores", COUNTROWS(FILTER(Notas, [vendedores] > 1)),
+        "notas_com_varias_filiais", COUNTROWS(FILTER(Notas, [filiais] > 1)),
+        "notas", COUNTROWS(Notas)
+    )

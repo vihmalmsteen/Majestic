@@ -1,0 +1,30 @@
+table TbMedidas
+	lineageTag: fe6ffe98-0a1d-402f-883b-640cdc23f339
+
+	column Medida
+		dataType: string
+		lineageTag: 47650c41-c229-45d9-a663-73273a2b1376
+		summarizeBy: none
+		sourceColumn: Medida
+
+		annotation SummarizationSetBy = Automatic
+
+	column Codigo
+		dataType: string
+		lineageTag: 467e49c0-21bb-42f4-8dcc-18bcd779a157
+		summarizeBy: none
+		sourceColumn: Codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TbMedidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCkvNS0ksVnAqKi3JV9JRcgoKUYrViVYKLElJVXDOyUzNK0ktBooHhjgjxCF6wKJhYNGg1OTUzJJEBZ/MwtLMlESgjI9noFJsLAA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Medida = _t, Codigo = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Medida", type text}, {"Codigo", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

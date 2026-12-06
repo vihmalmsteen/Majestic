@@ -1,0 +1,42 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.10.0/schema.json",
+  "position": {
+    "x": 6,
+    "y": 622,
+    "z": 1080,
+    "height": 230,
+    "width": 308,
+    "tabOrder": 1080
+  },
+  "objects": {
+    "values": [],
+    "total": [],
+    "grid": [],
+    "columnWidth": [],
+    "columnHeaders": [
+      {
+        "properties": {}
+      }
+    ]
+  },
+  "visualContainerObjects": {
+    "background": [],
+    "stylePreset": [],
+    "title": [],
+    "subTitle": [],
+    "spacing": [],
+    "actionButtonSection": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

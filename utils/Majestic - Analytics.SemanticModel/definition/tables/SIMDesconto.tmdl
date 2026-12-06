@@ -1,0 +1,26 @@
+table SIMDesconto
+	lineageTag: aceb51d0-2d30-4059-bc58-74c13009a82e
+
+	measure 'Valor SIMDesconto' = SELECTEDVALUE('SIMDesconto'[SIMDesconto], 0)
+		formatString: 0%;-0%;0%
+		lineageTag: 3bff871b-cc09-47d4-b649-3d69b2e35bf5
+
+	column SIMDesconto
+		formatString: 0%;-0%;0%
+		lineageTag: c92ab406-c0b9-445f-bfcd-5a48d8eecbc5
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition SIMDesconto = calculated
+		mode: import
+		source = GENERATESERIES(-1, 1, 0.02)
+
+	annotation PBI_Id = 9a1e126482fe49239ee7be9d110613b2
+

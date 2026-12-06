@@ -1,0 +1,57 @@
+table dVendedor
+	lineageTag: f77be59a-085e-4c72-90cc-7f28268b62db
+
+	column id_vendedor
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9c23f489-0aaa-44cd-aff0-b0b33d082c02
+		summarizeBy: none
+		sourceColumn: id_vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendedor
+		dataType: string
+		lineageTag: b3ea8eed-39cf-424a-80e0-cbb0bf9bd56f
+		summarizeBy: none
+		sourceColumn: vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column gerente
+		dataType: string
+		lineageTag: 2c56a98b-98cc-41b7-9e2c-0db2264c3f4f
+		summarizeBy: none
+		sourceColumn: gerente
+
+		annotation SummarizationSetBy = Automatic
+
+	column gerente_url
+		dataType: string
+		lineageTag: 0cd20f13-57be-44f3-b5f9-0bc70c380c8a
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: gerente_url
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dVendedor = m
+		mode: import
+		source =
+				let
+				  // Google Drive bloqueia uc?id= em pedidos de imagem vindos de outro site (o caso do Power BI);
+				  // lh3.googleusercontent.com/d/<id> entrega o mesmo arquivo. Outros hosts passam sem alteracao.
+				  Imagem = (u as nullable text) as nullable text =>
+				    if u <> null and Text.StartsWith(u, "https://drive.google.com/uc?id=")
+				    then "https://lh3.googleusercontent.com/d/" & Text.AfterDelimiter(u, "id=")
+				    else u,
+				  Origem = stgVendas,
+				  Colunas = Table.SelectColumns(Origem, {"id_vendedor", "vendedor", "gerente", "gerente_url"}),
+				  Distintos = Table.Distinct(Colunas),
+				  Foto = Table.TransformColumns(Distintos, {{"gerente_url", Imagem, type text}})
+				in
+				  Foto
+
+	annotation PBI_ResultType = Table
+

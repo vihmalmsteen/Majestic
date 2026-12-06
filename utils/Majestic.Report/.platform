@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Majestic"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c62167c1-8d3e-4f58-ae2d-9723caedb313"
+  }
+}

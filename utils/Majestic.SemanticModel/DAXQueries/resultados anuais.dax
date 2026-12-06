@@ -1,0 +1,22 @@
+// 2.1. resultados por ano (data do pedido)
+
+EVALUATE
+SELECTCOLUMNS(
+    SUMMARIZECOLUMNS(
+        dCalendario[Ano],
+        "@itens", [12 Quantidade de Itens de Venda],
+        "@notas", [11 Quantidade de Vendas],
+        "@bruto", [05 Total Venda Bruto],
+        "@desc", [13 Total Desconto],
+        "@custo", [07 Total do Custo]
+    ),
+    "ano", dCalendario[Ano],
+    "itens", [@itens],
+    "notas", [@notas],
+    "receita_mi", ROUND(([@bruto] - [@desc]) / 1000000, 2),
+    "custo_mi", ROUND([@custo] / 1000000, 2),
+    "lucro_mi", ROUND(([@bruto] - [@desc] - [@custo]) / 1000000, 2),
+    "margem_pct", ROUND(100 * DIVIDE([@bruto] - [@desc] - [@custo], [@bruto] - [@desc]), 1),
+    "receita_por_nota", ROUND(DIVIDE([@bruto] - [@desc], [@notas]), 0)
+)
+ORDER BY [ano]

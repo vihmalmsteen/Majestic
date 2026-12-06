@@ -1,0 +1,23 @@
+// 2.13. concentração de clientes
+
+EVALUATE
+VAR Clientes =
+    ADDCOLUMNS(
+        VALUES(ftvendas[cliente]),
+        "rec", [05 Total Venda Bruto] - [13 Total Desconto]
+    )
+VAR Total = SUMX(Clientes, [rec])
+VAR ComAntes =
+    ADDCOLUMNS(
+        Clientes,
+        "antes",
+            VAR r = [rec]
+            RETURN SUMX(FILTER(Clientes, [rec] > r), [rec])
+    )
+RETURN
+    ROW(
+        "clientes_ativos", COUNTROWS(Clientes),
+        "top10_pct", ROUND(100 * DIVIDE(SUMX(TOPN(10, Clientes, [rec], DESC), [rec]), Total), 2),
+        "clientes_p_50pct", COUNTROWS(FILTER(ComAntes, [antes] < 0.5 * Total)),
+        "clientes_p_80pct", COUNTROWS(FILTER(ComAntes, [antes] < 0.8 * Total))
+    )

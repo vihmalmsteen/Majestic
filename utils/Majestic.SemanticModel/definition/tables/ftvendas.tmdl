@@ -1,0 +1,154 @@
+table ftvendas
+	lineageTag: 8c99c19c-c990-4074-abe4-9bc573ec1480
+
+	column id_venda
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 665ded5b-6750-444c-b6e2-b8525a2fef55
+		summarizeBy: sum
+		sourceColumn: id_venda
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_pedido
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6d6f179e-350f-46c6-9624-9f186d5f1257
+		summarizeBy: none
+		sourceColumn: data_pedido
+
+		variation Variação
+			isDefault
+			relationship: 096f9ccf-ecc0-44e4-9905-8c9c831e0ab8
+			defaultHierarchy: LocalDateTable_81a6bb1c-4b41-49a7-8ceb-c5ead3019e61.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_faturamento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1677d479-b785-47a5-b147-fd96dc663cc1
+		summarizeBy: none
+		sourceColumn: data_faturamento
+
+		variation Variação
+			isDefault
+			relationship: 56296f4b-bb33-4232-84d4-7a33c26a72e7
+			defaultHierarchy: LocalDateTable_af7c013f-696a-4f24-82fb-298803570c3a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_filial
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5641dab3-366d-4e43-a848-d407406102b3
+		summarizeBy: sum
+		sourceColumn: id_filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_vendedor
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0700f337-d8d7-4cb6-9e74-21e61e04e001
+		summarizeBy: sum
+		sourceColumn: id_vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 88e07f0f-8a8b-4388-8954-5d0c9a992f3f
+		summarizeBy: sum
+		sourceColumn: quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column produto
+		dataType: string
+		isHidden
+		lineageTag: 8c88476f-5e15-4aec-ad78-6c189f5e21bd
+		summarizeBy: none
+		sourceColumn: produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column frete
+		dataType: int64
+		formatString: 0
+		lineageTag: 5078e862-a579-4d81-80a9-44bf45505f2e
+		summarizeBy: sum
+		sourceColumn: frete
+
+		annotation SummarizationSetBy = Automatic
+
+	column desconto_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 9952efb0-a480-4464-97c9-4f7f96a530b2
+		summarizeBy: sum
+		sourceColumn: desconto_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column forma_pgto
+		dataType: string
+		isHidden
+		lineageTag: c8f92d08-06a5-4e15-b8d1-e178e0565d6c
+		summarizeBy: none
+		sourceColumn: forma_pgto
+
+		annotation SummarizationSetBy = Automatic
+
+	column nota_fiscal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bc65a5ff-bcff-4156-9c62-3b9daadf382b
+		summarizeBy: sum
+		sourceColumn: nota_fiscal
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente
+		dataType: string
+		isHidden
+		lineageTag: c4bafa02-57d3-4849-a94d-6b1eab3a6d23
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column frete_rateado =
+			DIVIDE(
+			    ftvendas[frete],
+			    CALCULATE(
+			        COUNTROWS(ftvendas),
+			        ALLEXCEPT(ftvendas, ftvendas[nota_fiscal])
+			    )
+			)
+		isHidden
+		lineageTag: b46e9475-bd8d-449e-9fdd-d528209a27e6
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ftvendas = m
+		mode: import
+		source =
+				let
+				  Origem = stgVendas,
+				  Fato = Table.SelectColumns(Origem, {"id_venda", "data_pedido", "data_faturamento", "id_filial", "id_vendedor", "produto", "cliente", "forma_pgto", "nota_fiscal", "quantidade", "frete", "desconto_pct"})
+				in
+				  Fato
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,58 @@
+table dCliente
+	lineageTag: 8397660f-5076-4559-855b-1f7a96d393a3
+
+	column cliente
+		dataType: string
+		lineageTag: 0c586296-29bb-47d7-9a99-dfd58d624c44
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_cliente
+		dataType: string
+		lineageTag: 42fae0c5-b1f1-4b8e-a5be-ab59a9f8acf6
+		summarizeBy: none
+		sourceColumn: tipo_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column media_alunos
+		dataType: int64
+		formatString: 0
+		lineageTag: fe567d6e-6258-4604-9b93-47be3d545845
+		summarizeBy: sum
+		sourceColumn: media_alunos
+
+		annotation SummarizationSetBy = Automatic
+
+	column classificacao
+		dataType: string
+		lineageTag: 806c67a0-9490-4efc-bcc1-a8c177568048
+		summarizeBy: none
+		sourceColumn: classificacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		isHidden
+		lineageTag: bec2aca3-5503-4a89-86b1-eaec24e2f619
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCliente = m
+		mode: import
+		source =
+				let
+				  Origem = stgVendas,
+				  Colunas = Table.SelectColumns(Origem, {"cliente", "tipo_cliente", "media_alunos", "classificacao", "cidade_cliente"}),
+				  Distintos = Table.Distinct(Colunas),
+				  Renomeadas = Table.RenameColumns(Distintos, {{"cidade_cliente", "cidade"}})
+				in
+				  Renomeadas
+
+	annotation PBI_ResultType = Table
+

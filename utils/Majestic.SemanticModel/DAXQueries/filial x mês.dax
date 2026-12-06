@@ -1,0 +1,38 @@
+// 3.3. filial x mês: em quantos meses cada filial ficou abaixo / dentro / acima da meta
+
+EVALUATE
+VAR FilialMes =
+    ADDCOLUMNS(
+        SUMMARIZECOLUMNS(
+            dFilial[id_filial],
+            dFilial[filial],
+            dCalendario[Ano],
+            dCalendario[Mês],
+            "meta", SUM(ftmetas[valor])
+        ),
+        "real", COALESCE([05 Total Venda Bruto] - [13 Total Desconto], 0)
+    )
+VAR Ating = ADDCOLUMNS(FilialMes, "ating", 100 * DIVIDE([real], [meta]))
+RETURN
+    SELECTCOLUMNS(
+        GROUPBY(
+            Ating,
+            dFilial[id_filial],
+            dFilial[filial],
+            "meses", COUNTX(CURRENTGROUP(), 1),
+            "abaixo", SUMX(CURRENTGROUP(), IF([ating] < 90, 1, 0)),
+            "entre", SUMX(CURRENTGROUP(), IF([ating] >= 90 && [ating] <= 110, 1, 0)),
+            "acima", SUMX(CURRENTGROUP(), IF([ating] > 110, 1, 0)),
+            "pior", MINX(CURRENTGROUP(), [ating]),
+            "melhor", MAXX(CURRENTGROUP(), [ating])
+        ),
+        "id_filial", dFilial[id_filial],
+        "filial", dFilial[filial],
+        "meses", [meses],
+        "abaixo_90", [abaixo],
+        "entre_90_110", [entre],
+        "acima_110", [acima],
+        "pior_pct", ROUND([pior], 1),
+        "melhor_pct", ROUND([melhor], 1)
+    )
+ORDER BY [id_filial]

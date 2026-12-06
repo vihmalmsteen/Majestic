@@ -1,0 +1,20 @@
+// 2.12. top 10 vendedores (por id: há nomes repetidos, ver 4.2)
+
+EVALUATE
+VAR Base =
+    SUMMARIZECOLUMNS(
+        dVendedor[id_vendedor],
+        dVendedor[vendedor],
+        dVendedor[gerente],
+        "bruto", [05 Total Venda Bruto],
+        "desc", [13 Total Desconto]
+    )
+RETURN
+    SELECTCOLUMNS(
+        TOPN(10, Base, [bruto] - [desc], DESC),
+        "id_vendedor", dVendedor[id_vendedor],
+        "vendedor", dVendedor[vendedor],
+        "gerente", dVendedor[gerente],
+        "receita_mi", ROUND(([bruto] - [desc]) / 1000000, 2)
+    )
+ORDER BY [receita_mi] DESC

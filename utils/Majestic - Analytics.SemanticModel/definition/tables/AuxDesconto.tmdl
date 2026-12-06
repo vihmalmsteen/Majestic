@@ -1,0 +1,50 @@
+table AuxDesconto
+	isHidden
+	lineageTag: 8abd0b0e-4af2-4463-89b9-9de1786c7a76
+
+	column idNota
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1a3e66b6-71d7-49da-8752-599f08bf5cc8
+		summarizeBy: sum
+		sourceColumn: idNota
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column VLDesconto
+		dataType: double
+		isHidden
+		lineageTag: 2b49c10d-2e64-4eab-886d-67eddf631bf3
+		summarizeBy: sum
+		sourceColumn: VLDesconto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition AuxDesconto = m
+		mode: import
+		source =
+				let
+				    Fonte = fVendas,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"Desconto", "idNota"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Outras Colunas Removidas",{"idNota", "Desconto"}),
+				    #"Linhas Agrupadas" = Table.Group(#"Colunas Reordenadas", {"Desconto", "idNota"}, {{"Valor", each _, type table [idNota=nullable number, Desconto=nullable number]}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Agrupadas", "Registro", each Table.RowCount([Valor])),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Personalização Adicionada",{"Valor"}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Colunas Removidas", "Valor", each [Desconto] / [Registro]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"Valor", type number}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"Valor", "VLDesconto"}}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas",{"idNota", "VLDesconto"})
+				in
+				    #"Outras Colunas Removidas1"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

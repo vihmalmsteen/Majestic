@@ -1,0 +1,8 @@
+// 1.3. prazo entre pedido e faturamento (dias)
+
+EVALUATE
+ROW(
+    "minimo", MINX(ftvendas, INT(ftvendas[data_faturamento] - ftvendas[data_pedido])),
+    "media", ROUND(AVERAGEX(ftvendas, INT(ftvendas[data_faturamento] - ftvendas[data_pedido])), 1),
+    "maximo", MAXX(ftvendas, INT(ftvendas[data_faturamento] - ftvendas[data_pedido]))
+)

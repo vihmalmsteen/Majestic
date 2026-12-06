@@ -1,0 +1,17 @@
+// 2.14. desconto e frete (ambos são atributos da nota)
+
+EVALUATE
+VAR TotalNotas = [11 Quantidade de Vendas]
+RETURN
+    SELECTCOLUMNS(
+        SUMMARIZECOLUMNS(
+            ftvendas[desconto_pct],
+            "notas", [11 Quantidade de Vendas],
+            "frete", [02 Frete Total]
+        ),
+        "desconto_pct", ftvendas[desconto_pct],
+        "notas", [notas],
+        "pct_notas", ROUND(100 * DIVIDE([notas], TotalNotas), 1),
+        "frete_medio", ROUND(DIVIDE([frete], [notas]), 1)
+    )
+ORDER BY [desconto_pct]

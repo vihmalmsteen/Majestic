@@ -1,0 +1,24 @@
+expression stgVendas =
+		let
+		  Origem = Excel.Workbook(File.Contents("C:\Users\vitor\Desktop\Majestic\data\ftvendas.xlsx"), null, true),
+		  #"Navegação 1" = Origem{[Item = "Sheet1", Kind = "Sheet"]}[Data],
+		  #"Cabeçalhos promovidos" = Table.PromoteHeaders(#"Navegação 1", [PromoteAllScalars = true]),
+		  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"id_venda", Int64.Type}, {"data_pedido", type date}, {"data_faturamento", type date}, {"id_filial", Int64.Type}, {"id_vendedor", Int64.Type}, {"vendedor", type text}, {"gerente", type text}, {"quantidade", Int64.Type}, {"produto", type text}, {"custo_unitario", type number}, {"valor_unitario", type number}, {"categoria", type text}, {"subcategoria", type text}, {"frete", Int64.Type}, {"desconto_pct", Int64.Type}, {"forma_pgto", type text}, {"nota_fiscal", Int64.Type}, {"cliente", type text}, {"tipo_cliente", type text}, {"media_alunos", Int64.Type}, {"classificacao", type text}, {"continente_cliente", type text}, {"pais_cliente", type text}, {"cidade_cliente", type text}, {"bandeira_url", type text}, {"subcategoria_url", type text}, {"gerente_url", type text}})
+		in
+		  #"Tipo de coluna alterado"
+	lineageTag: 2f0a262f-780e-447c-95a6-0f4eda216a67
+
+	annotation PBI_ResultType = Table
+
+expression stgMetas =
+		let
+		  Origem = Excel.Workbook(File.Contents("C:\Users\vitor\Desktop\Majestic\data\ftmetas.xlsx"), null, true),
+		  #"Navegação 1" = Origem{[Item = "Sheet1", Kind = "Sheet"]}[Data],
+		  #"Cabeçalhos promovidos" = Table.PromoteHeaders(#"Navegação 1", [PromoteAllScalars = true]),
+		  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"id_filial", Int64.Type}, {"filial", type text}, {"mes", type date}, {"valor", type number}, {"regiao", type text}, {"Estado", type text}, {"UF", type text}})
+		in
+		  #"Tipo de coluna alterado"
+	lineageTag: c543cf3f-62c8-44e5-99ae-7db45a4f4b54
+
+	annotation PBI_ResultType = Table
+

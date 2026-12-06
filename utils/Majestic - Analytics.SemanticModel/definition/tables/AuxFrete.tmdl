@@ -1,0 +1,53 @@
+table AuxFrete
+	isHidden
+	lineageTag: 7612f4cb-2e0e-4490-b4b1-cef07a02b693
+
+	column idNota
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f331d887-355b-4fa7-b60e-1a671d3f72bb
+		summarizeBy: sum
+		sourceColumn: idNota
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column VLFrete
+		dataType: double
+		isHidden
+		lineageTag: e9f5fa17-7663-4479-8b62-12cfc63e354d
+		summarizeBy: sum
+		sourceColumn: VLFrete
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition AuxFrete = m
+		mode: import
+		source =
+				let
+				    Fonte = fVendas,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"Frete", "idNota"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Outras Colunas Removidas",{"idNota", "Frete"}),
+				    #"Linhas Agrupadas" = Table.Group(#"Colunas Reordenadas", {"Frete", "idNota"}, {{"Linhas", each _, type table [idNota=nullable number, Frete=nullable number]}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Agrupadas", "Registros", each Table.RowCount([Linhas])),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Personalização Adicionada",{"Linhas"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Removidas",{{"Registros", Int64.Type}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Tipo Alterado", "Valor", each [Frete] / [Registros]),
+				    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Personalização Adicionada1",{"idNota", "Frete", "Registros", "Valor"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Reordenadas1",{{"Valor", type number}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado1",{{"Valor", "VLFrete"}}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas",{"VLFrete", "idNota"}),
+				    #"Colunas Reordenadas2" = Table.ReorderColumns(#"Outras Colunas Removidas1",{"idNota", "VLFrete"})
+				in
+				    #"Colunas Reordenadas2"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,17 @@
+// 3.2. por filial (2015-2020, data do pedido)
+
+EVALUATE
+SELECTCOLUMNS(
+    SUMMARIZECOLUMNS(
+        dFilial[id_filial],
+        dFilial[filial],
+        "meta", SUM(ftmetas[valor]),
+        "real", [05 Total Venda Bruto] - [13 Total Desconto]
+    ),
+    "id_filial", dFilial[id_filial],
+    "filial", dFilial[filial],
+    "meta_mi", ROUND([meta] / 1000000, 2),
+    "realizado_mi", ROUND([real] / 1000000, 2),
+    "ating_pct", ROUND(100 * DIVIDE([real], [meta]), 1)
+)
+ORDER BY [id_filial]

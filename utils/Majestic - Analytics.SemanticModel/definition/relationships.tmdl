@@ -1,0 +1,51 @@
+relationship 03453101-7cac-43cd-9e57-617d95fd931d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.Data
+	toColumn: LocalDateTable_a0b048c7-451e-4860-9d28-6456c01efb40.Date
+
+relationship 0badcef4-48cd-4aac-a754-9abdaa7498f6
+	fromColumn: dCliente.idCidade
+	toColumn: dLocal.IdCidade
+
+relationship 700e3c78-2999-46d7-b79a-b3551873fae3
+	fromColumn: fVendas.Cliente
+	toColumn: dCliente.idCliente
+
+relationship c4fdfac6-70a8-4aad-ab61-eada055f0ec5
+	fromColumn: fVendas.Data
+	toColumn: dCalendario.Data
+
+relationship e460fc55-65c2-4b90-8dc1-b897e72feaa1
+	fromColumn: fVendas.Vendedor
+	toColumn: dVendedor.idVendedor
+
+relationship 7667b8ec-f753-4ab9-a21f-712ae765eb11
+	fromColumn: fVendas.Produto
+	toColumn: dProduto.IdProduto
+
+relationship 9f14e18c-056e-48b1-ad34-b01ec09f2e96
+	fromColumn: fVendas.Filial
+	toColumn: dFilial.IdGerencia
+
+relationship 7eebe78d-1630-4de3-a001-93c202ab0553
+	fromColumn: fVendas.'Forma de Pagamento'
+	toColumn: dPagamento.idPagamento
+
+relationship 66123c0b-a9fa-4295-b676-9b817262edfb
+	fromColumn: fMetas.Mes
+	toColumn: dCalendario.Data
+
+relationship 86ca25e6-187d-4b1e-948a-cdc927da9a64
+	fromColumn: fMetas.idGerencia
+	toColumn: dFilial.IdGerencia
+
+relationship 7f1f3288-f4e4-46c7-836c-c568d45167af
+	isActive: false
+	fromColumn: fVendas.'Data de Faturamento'
+	toColumn: dCalendario.Data
+
+relationship 8c6d951a-dff3-41cd-b240-9357c8e72f26
+	isActive: false
+	fromColumn: fVendas.Produto
+	toColumn: 'Aux Produto'.IdProduto
+

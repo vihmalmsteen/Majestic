@@ -1,0 +1,18 @@
+// 1.2. quantos itens tem cada nota (checkout)
+EVALUATE
+VAR Notas =
+    SUMMARIZECOLUMNS(
+        ftvendas[nota_fiscal],
+        "@itens", COUNTROWS(ftvendas)
+    )
+VAR TotalNotas = COUNTROWS(Notas)
+RETURN
+    ADDCOLUMNS(
+        GROUPBY(
+            Notas,
+            [@itens],
+            "@notas", COUNTX(CURRENTGROUP(), 1)
+        ),
+        "pct_notas", ROUND(100 * DIVIDE([@notas], TotalNotas), 1)
+    )
+ORDER BY [@itens]

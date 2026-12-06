@@ -1,0 +1,78 @@
+table 'Aux Produto'
+	lineageTag: 90e1c70d-5dff-4b54-8a72-49e2f0dab048
+
+	column IdProduto
+		formatString: 0
+		lineageTag: c87b67fe-a935-4c78-9a05-ee098048516c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: dProduto[IdProduto]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		lineageTag: eda3e198-7361-4429-9ea2-afc9195fcb0d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: dProduto[Nome]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Unitario'
+		lineageTag: 271be730-bba8-479a-b41e-63855781e472
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: dProduto[Valor Unitario]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Custo Unitário'
+		lineageTag: b853c6ab-2cd2-4259-babe-b377e73de329
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: dProduto[Custo Unitário]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sub-Categoria
+		lineageTag: c22c4d20-38fb-4347-9b82-3b76443f6b0e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: dProduto[Sub-Categoria]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		lineageTag: 4a612d87-4e21-4fd4-a75e-56b6810185d7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: dProduto[Categoria]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub-Cat URL'
+		lineageTag: eaf55fe1-353e-4589-97cf-d6c1fdebdaf9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: dProduto[Sub-Cat URL]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classificação Produto'
+		lineageTag: 7bff7f70-599f-4049-9caa-8b06280a7300
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: dProduto[Classificação Produto]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Aux Produto' = calculated
+		mode: import
+		source = dProduto
+
+	annotation PBI_Id = a6f2149e5bbc431087fe398acb4042b1
+

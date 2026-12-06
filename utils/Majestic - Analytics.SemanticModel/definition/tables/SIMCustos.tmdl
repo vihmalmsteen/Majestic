@@ -1,0 +1,26 @@
+table SIMCustos
+	lineageTag: 2c828cb2-e611-4a23-8fd1-76b7760d1c64
+
+	measure 'Valor SIMCustos' = SELECTEDVALUE('SIMCustos'[SIMCustos], 0)
+		formatString: 0%;-0%;0%
+		lineageTag: 5ffce57f-c209-486a-aa87-d1e8c5be31f0
+
+	column SIMCustos
+		formatString: 0%;-0%;0%
+		lineageTag: 336d07d2-74d1-423d-8b83-1f0b39f36d60
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition SIMCustos = calculated
+		mode: import
+		source = GENERATESERIES(-1, 1, 0.02)
+
+	annotation PBI_Id = 337d04b8f9f94091a033cb3051ab35d9
+

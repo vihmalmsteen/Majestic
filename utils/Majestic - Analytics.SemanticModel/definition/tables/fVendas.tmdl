@@ -1,0 +1,183 @@
+table fVendas
+	lineageTag: edf8bf10-e7bb-4917-a667-2c40dd7ab795
+
+	column idVenda
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b1598f31-18de-4f5a-a0cf-9abc74f0db9a
+		summarizeBy: sum
+		sourceColumn: idVenda
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column idNota
+		dataType: int64
+		formatString: 0
+		lineageTag: 00add014-6a27-466a-bbd0-a805781f9554
+		summarizeBy: sum
+		sourceColumn: idNota
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 2f4dcdba-651d-4c17-b5ad-c57ef0c106f3
+		summarizeBy: none
+		sourceColumn: Data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Frete
+		dataType: int64
+		formatString: 0
+		lineageTag: ef8a68ef-a41a-4968-84d4-49bbfc654fab
+		summarizeBy: sum
+		sourceColumn: Frete
+
+		annotation SummarizationSetBy = Automatic
+
+	column Desconto
+		dataType: int64
+		formatString: 0
+		lineageTag: 7993911d-e6bd-4ee7-8bdf-c694b79d912f
+		summarizeBy: sum
+		sourceColumn: Desconto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendedor
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 21962528-d7cf-4c17-9622-33b2eb4c3f84
+		summarizeBy: none
+		sourceColumn: Vendedor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5585931b-b9d2-41e7-bd49-117756d84c7a
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ea2623af-1612-4ef6-a272-2095d900d60a
+		summarizeBy: none
+		sourceColumn: Produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 9bb1855b-db75-4ff4-8eb5-4e9fd1b53604
+		summarizeBy: sum
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filial
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8bc71bea-fc1d-49a3-b901-06bcdaf12086
+		summarizeBy: none
+		sourceColumn: Filial
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Forma de Pagamento'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2c235532-fa4d-48f9-8b1b-38c4fcb4f4b7
+		summarizeBy: none
+		sourceColumn: Forma de Pagamento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Faturamento'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 1abf896a-c8e3-4bcf-a4c4-58e70cac3b68
+		summarizeBy: none
+		sourceColumn: Data de Faturamento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'VL.Frete' =
+			
+			LOOKUPVALUE(AuxFrete[VLFrete],
+			 AuxFrete[idNota],fVendas[idNota]
+			 )
+		isHidden
+		lineageTag: 06f1f823-cd02-4b25-b2ad-37a73d86dbda
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'VL.DescontoRAT' =
+			
+			LOOKUPVALUE(AuxDesconto[VLDesconto],
+			AuxDesconto[idNota],fVendas[idNota]
+			)
+		isHidden
+		lineageTag: 30b5851d-2019-432f-ab4c-1c5a85e07ff7
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fVendas = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\everton.enrico\OneDrive\Power BI Microsoft\ESTUDOS - Master DAX - Mafra\Dados\Majestic Exportadora Mini.xlsx"), null, true),
+				    fVendas_Table = Fonte{[Item="fVendas",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(fVendas_Table,{{"idVenda", Int64.Type}, {"idNota", Int64.Type}, {"Data", type date}, {"Frete", Int64.Type}, {"Desconto", Int64.Type}, {"Vendedor", Int64.Type}, {"Cliente", Int64.Type}, {"Produto", Int64.Type}, {"Quantidade", Int64.Type}, {"Filial", Int64.Type}, {"Forma de Pagamento", Int64.Type}, {"Data de Faturamento", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

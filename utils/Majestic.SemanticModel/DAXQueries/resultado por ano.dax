@@ -1,0 +1,21 @@
+// 3.1. resultado por ano: realizado pela data do pedido x pela data de faturamento
+
+EVALUATE
+SELECTCOLUMNS(
+    SUMMARIZECOLUMNS(
+        dCalendario[Ano],
+        "@meta", SUM(ftmetas[valor]),
+        "@pedido", [05 Total Venda Bruto] - [13 Total Desconto],
+        "@fat", CALCULATE(
+            [05 Total Venda Bruto] - [13 Total Desconto],
+            USERELATIONSHIP(ftvendas[data_faturamento], dCalendario[Data])
+        )
+    ),
+    "ano", dCalendario[Ano],
+    "meta_mi", ROUND([@meta] / 1000000, 2),
+    "realizado_pedido_mi", ROUND([@pedido] / 1000000, 2),
+    "ating_pedido_pct", ROUND(100 * DIVIDE([@pedido], [@meta]), 1),
+    "realizado_fat_mi", ROUND([@fat] / 1000000, 2),
+    "ating_fat_pct", ROUND(100 * DIVIDE([@fat], [@meta]), 1)
+)
+ORDER BY [ano]

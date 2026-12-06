@@ -1,0 +1,56 @@
+relationship 096f9ccf-ecc0-44e4-9905-8c9c831e0ab8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ftvendas.data_pedido
+	toColumn: LocalDateTable_81a6bb1c-4b41-49a7-8ceb-c5ead3019e61.Date
+
+relationship 56296f4b-bb33-4232-84d4-7a33c26a72e7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ftvendas.data_faturamento
+	toColumn: LocalDateTable_af7c013f-696a-4f24-82fb-298803570c3a.Date
+
+relationship 005e955e-236f-47f8-ba9e-2874e11c78cc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ftmetas.mes
+	toColumn: LocalDateTable_2104462a-cdbe-48ed-a7dd-55e34042e6ad.Date
+
+relationship f87b257c-2c0b-41ef-ab87-ff6f142c1090
+	fromColumn: ftvendas.data_pedido
+	toColumn: dCalendario.Data
+
+relationship aa0776da-a9e2-4d45-b5c1-8e7b44f80969
+	isActive: false
+	fromColumn: ftvendas.data_faturamento
+	toColumn: dCalendario.Data
+
+relationship fb1bd25c-4333-44b9-8925-377e48db452b
+	fromColumn: ftmetas.mes
+	toColumn: dCalendario.Data
+
+relationship 307dd0bf-e22d-4c56-8215-d6443a42fb41
+	fromColumn: ftvendas.id_filial
+	toColumn: dFilial.id_filial
+
+relationship 1c7a71f9-7170-4828-8f44-c8546344f4f4
+	fromColumn: ftmetas.id_filial
+	toColumn: dFilial.id_filial
+
+relationship 74df2fdc-6ef3-4469-aba0-9bb242791253
+	fromColumn: ftvendas.produto
+	toColumn: dProduto.produto
+
+relationship 31721044-d282-4f71-8aad-37ae64e1ae56
+	fromColumn: ftvendas.cliente
+	toColumn: dCliente.cliente
+
+relationship 5d849ee7-905a-4774-b5cc-12e172212241
+	fromColumn: ftvendas.id_vendedor
+	toColumn: dVendedor.id_vendedor
+
+relationship 185bdd4c-9120-43ac-a0b9-d44846d7aa63
+	fromColumn: ftvendas.forma_pgto
+	toColumn: dPagamento.forma_pgto
+
+relationship 84a3dc88-7efe-4eba-85c6-58eb25ef0990
+	fromColumn: dCliente.cidade
+	toColumn: dLocal.cidade
+

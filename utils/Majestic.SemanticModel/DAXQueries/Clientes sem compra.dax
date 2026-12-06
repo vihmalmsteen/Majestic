@@ -1,0 +1,9 @@
+// 4.4. clientes sem nenhuma compra
+
+EVALUATE
+SELECTCOLUMNS(
+    FILTER(dCliente, ISEMPTY(RELATEDTABLE(ftvendas))),
+    "cliente", dCliente[cliente],
+    "tipo_cliente", dCliente[tipo_cliente],
+    "classificacao", dCliente[classificacao]
+)

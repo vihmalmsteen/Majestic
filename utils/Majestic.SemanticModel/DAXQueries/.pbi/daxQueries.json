@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "tabOrder": [
+    "vol e período",
+    "itens por nota",
+    "prazo pedido VS fat",
+    "resultados anuais",
+    "sazonalidade anual",
+    "top 10 produtos",
+    "8 produtos com menor margem",
+    "resultados por categoria",
+    "resultados por subcategoria",
+    "resultados por continente e país",
+    "resultados por filial e região",
+    "por forma de pagamento",
+    "cliente x classificação",
+    "resultado por gerente",
+    "top 10 vendedores",
+    "concentração de clientes",
+    "desconto e frete",
+    "resultado por ano",
+    "por filial",
+    "filial x mês",
+    "filial-meses mais extremos",
+    "notas (checkouts)",
+    "vendedores iguais",
+    "produtos de alto custo",
+    "Clientes sem compra",
+    "cidades com mesmo nome",
+    "metas iguais"
+  ],
+  "defaultTab": "metas iguais"
+}

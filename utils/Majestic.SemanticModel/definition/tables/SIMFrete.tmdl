@@ -1,0 +1,26 @@
+table SIMFrete
+	lineageTag: f83c7773-fdba-471a-9962-32b3db86c16b
+
+	measure 'Valor SIMFrete' = SELECTEDVALUE('SIMFrete'[SIMFrete], 0)
+		formatString: 0%;-0%;0%
+		lineageTag: ab208e39-85ab-464e-96c8-0ed1b2022270
+
+	column SIMFrete
+		formatString: 0%;-0%;0%
+		lineageTag: acd629af-87bb-469a-b827-b0e3d5403ea9
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition SIMFrete = calculated
+		mode: import
+		source = GENERATESERIES(-1, 1, 0.02)
+
+	annotation PBI_Id = 88bc0a8d4ac3439eaeb480d10c20e734
+

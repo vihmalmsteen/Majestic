@@ -1,0 +1,73 @@
+table dLocal
+	lineageTag: 91136d98-f6a5-42c3-a6ba-47f4d997a687
+
+	column IdCidade
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9e3e288f-bb67-4310-8d07-7946ec91ac6b
+		summarizeBy: none
+		sourceColumn: IdCidade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: 3dae118f-5ca6-4453-be94-6f41a8435a84
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 11a2d9a8-5e4f-492e-b527-aeb1580cf586
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column País
+		dataType: string
+		lineageTag: 0669735d-9223-48c7-9145-2abd4cd1fba5
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: País
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continente
+		dataType: string
+		lineageTag: 2680f431-8ba6-4e85-b90e-052a711e6278
+		dataCategory: Continent
+		summarizeBy: none
+		sourceColumn: Continente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bandeira
+		dataType: string
+		lineageTag: 2a7f5a11-2007-4884-b1b4-6310561ed862
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Bandeira
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dLocal = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\everton.enrico\OneDrive\Power BI Microsoft\ESTUDOS - Master DAX - Mafra\Dados\Majestic Exportadora Mini.xlsx"), null, true),
+				    dLocal_Table = Fonte{[Item="dLocal",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(dLocal_Table,{{"IdCidade", Int64.Type}, {"Cidade", type text}, {"Estado", type text}, {"País", type text}, {"Continente", type text}, {"Bandeira", type text}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado","Oceania","Austrália",Replacer.ReplaceText,{"Continente"})
+				in
+				    #"Valor Substituído"
+
+	annotation PBI_ResultType = Table
+

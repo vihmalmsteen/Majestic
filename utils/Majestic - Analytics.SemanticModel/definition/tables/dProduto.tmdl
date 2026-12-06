@@ -1,0 +1,103 @@
+table dProduto
+	lineageTag: c33f2278-9621-4445-8e8b-26e25a8de65c
+
+	column IdProduto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 557ac0de-2ed9-44bf-b3d0-a0488cb67e6d
+		summarizeBy: none
+		sourceColumn: IdProduto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: 5ae1e30b-2908-42ad-9261-8eeea86193b6
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Unitario'
+		dataType: double
+		isHidden
+		lineageTag: b1d717fe-7c71-4f44-b513-09532f53e642
+		summarizeBy: none
+		sourceColumn: Valor Unitario
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Custo Unitário'
+		dataType: double
+		isHidden
+		lineageTag: 15b47a3b-a452-4609-9b45-7a01a0269fe7
+		summarizeBy: none
+		sourceColumn: Custo Unitário
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sub-Categoria
+		dataType: string
+		lineageTag: e96760bd-1385-4d1a-91ba-19e5a7492715
+		summarizeBy: none
+		sourceColumn: Sub-Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: c2320fdf-26df-4228-a463-4a45498ed664
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub-Cat URL'
+		dataType: string
+		lineageTag: 69e01d98-38c3-4e8a-aaf4-52870bf3d0a7
+		summarizeBy: none
+		sourceColumn: Sub-Cat URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classificação Produto' =
+			
+			SWITCH(
+			    TRUE(),
+			    [14 Receita Liquida] > 4000000, "Excelente",
+			    [14 Receita Liquida] > 3000000, "Muito Bom",
+			    [14 Receita Liquida] > 2000000, "Bom",
+			    [14 Receita Liquida] > 1000000, "Satisfatório",
+			    [14 Receita Liquida] > 700000, "Regular",
+			    [14 Receita Liquida] > 600000, "Avaliar",
+			    [14 Receita Liquida] > 400000, "Atenção",
+			    "Ruim"
+			)
+		lineageTag: 14cd6f11-14f1-46c8-b4a7-e7f4bc4f1e5a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dProduto = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\everton.enrico\OneDrive\Power BI Microsoft\ESTUDOS - Master DAX - Mafra\Dados\Majestic Exportadora Mini.xlsx"), null, true),
+				    dProduto_Table = Fonte{[Item="dProduto",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(dProduto_Table,{{"IdProduto", Int64.Type}, {"Nome", type text}, {"Valor Unitario", type number}, {"Custo Unitário", type number}, {"Sub-Categoria", type text}, {"Categoria", type text}, {"Sub-Cat URL", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

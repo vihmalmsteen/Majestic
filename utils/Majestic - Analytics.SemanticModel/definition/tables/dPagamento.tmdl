@@ -1,0 +1,35 @@
+table dPagamento
+	lineageTag: 9900cd51-7c82-43ee-9176-acadca09a5e2
+
+	column idPagamento
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5a744e09-3185-48f7-a2d6-e1ccf14e11aa
+		summarizeBy: none
+		sourceColumn: idPagamento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Forma
+		dataType: string
+		lineageTag: 711dfe42-648c-4a4d-9e59-7d424f76e950
+		summarizeBy: none
+		sourceColumn: Forma
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dPagamento = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\everton.enrico\OneDrive\Power BI Microsoft\ESTUDOS - Master DAX - Mafra\Dados\Majestic Exportadora Mini.xlsx"), null, true),
+				    dPagamento_Table = Fonte{[Item="dPagamento",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(dPagamento_Table,{{"idPagamento", Int64.Type}, {"Forma", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,52 @@
+table dVendedor
+	lineageTag: 0bd230a6-98f9-49de-8750-0e35ec6a698b
+
+	column idVendedor
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: de1f908b-8f4b-482a-9d00-6fd2ff908c6d
+		summarizeBy: none
+		sourceColumn: idVendedor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: e6361e06-422b-4f56-841b-eeba69743c6b
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gerente
+		dataType: string
+		lineageTag: 40c88b9c-55b7-4483-89e4-e7154319009e
+		summarizeBy: none
+		sourceColumn: Gerente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'URL Gerente'
+		dataType: string
+		lineageTag: 9f8781d6-e053-40b0-9877-5ee8e534d2be
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: URL Gerente
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dVendedor = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\everton.enrico\OneDrive\Power BI Microsoft\ESTUDOS - Master DAX - Mafra\Dados\Majestic Exportadora Mini.xlsx"), null, true),
+				    dVendedor_Table = Fonte{[Item="dVendedor",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(dVendedor_Table,{{"idVendedor", Int64.Type}, {"Nome", type text}, {"Gerente", type text}, {"URL Gerente", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

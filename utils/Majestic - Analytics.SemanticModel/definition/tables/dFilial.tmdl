@@ -1,0 +1,75 @@
+table dFilial
+	lineageTag: b007ab2b-fd7e-4151-b0a9-59d721a084b3
+
+	column IdGerencia
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 278d3b28-1b13-4e10-9818-7b75055c5053
+		summarizeBy: none
+		sourceColumn: IdGerencia
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filial
+		dataType: string
+		lineageTag: 53fdf2a0-cdfd-4852-bfff-00d3deffb597
+		summarizeBy: none
+		sourceColumn: Filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fantasia
+		dataType: string
+		lineageTag: 0e4de121-4727-4ac6-819b-63b39c7cf264
+		summarizeBy: none
+		sourceColumn: Fantasia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: f82d57f1-20f2-4096-a40c-a949c859cff4
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Estado'
+		dataType: string
+		lineageTag: 09aaf3db-df8b-4eee-9b36-c02bea022d6d
+		summarizeBy: none
+		sourceColumn: Nome Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: dd66f12b-d51e-48fc-a3f5-3a077a4657eb
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Região
+		dataType: string
+		lineageTag: 5efd1656-d4b5-4b76-b4e1-87b3566f415e
+		summarizeBy: none
+		sourceColumn: Região
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dFilial = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\everton.enrico\OneDrive\Power BI Microsoft\ESTUDOS - Master DAX - Mafra\Dados\Majestic Exportadora Mini.xlsx"), null, true),
+				    dFilial_Table = Fonte{[Item="dFilial",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(dFilial_Table,{{"IdGerencia", Int64.Type}, {"Filial", type text}, {"Fantasia", type text}, {"Cidade", type text}, {"Nome Estado", type text}, {"Estado", type text}, {"Região", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

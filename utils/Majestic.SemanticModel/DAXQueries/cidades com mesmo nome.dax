@@ -1,0 +1,17 @@
+// 4.5. cidades com nome repetido no mesmo estado
+
+EVALUATE
+  SELECTCOLUMNS(
+	SUMMARIZECOLUMNS(
+		dLocal[cidade],
+		dLocal[pais],
+		"clientes",[18 Quantidade de Clientes Positivados],
+		"itens",[12 Quantidade de Itens de Venda]
+		),
+		"cidade",dLocal[cidade],
+		"pais",dLocal[pais],
+		"clientes_ativos",[clientes],
+		"itens",[itens]
+		)
+		ORDER BY [itens] DESC
+		
