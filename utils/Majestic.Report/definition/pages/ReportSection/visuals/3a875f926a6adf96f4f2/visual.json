@@ -161,7 +161,7 @@
             "centerLatitude": {
               "expr": {
                 "Literal": {
-                  "Value": "22.420022505600954D"
+                  "Value": "22.420022505600983D"
                 }
               }
             },

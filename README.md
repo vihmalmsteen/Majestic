@@ -1,4 +1,4 @@
-# [Majestic Report](https://app.powerbi.com/view?r=eyJrIjoiZGUxNmZhMDYtMGIxZC00MmNiLWFmNDMtYmRmMWYxOWU5ZGJiIiwidCI6IjNhMjEzMDVlLTk2ZjktNDEzMS1iYWMyLWQxYzlhN2ZiNTRlNSJ9)
+# [Majestic Report](https://app.powerbi.com/view?r=eyJrIjoiOGJhOGY2OWMtNTYzNS00NWUzLWFkYTEtNTE0YzU5NTNjNWRmIiwidCI6IjNhMjEzMDVlLTk2ZjktNDEzMS1iYWMyLWQxYzlhN2ZiNTRlNSJ9)
 
 Do Excel ao Power BI: uma planilha de vendas de uma exportadora vira um banco de dados normalizado, é explorada com SQL e com DAX, é modelada em estrela e termina num relatório de 9 páginas, com layout para celular.
 
