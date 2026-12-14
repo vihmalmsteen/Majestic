@@ -7,7 +7,7 @@
     "z": 0,
     "height": 64,
     "width": 1260,
-    "tabOrder": 10000
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Análise Vendedores",
+                    "value": "       Análise Vendedores",
                     "textStyle": {
                       "fontWeight": "bold",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "22pt",
-                      "color": "#1F2D3D",
-                      "fontFamily": "Segoe UI Semibold"
+                      "color": "#1f2d3d"
                     }
                   }
                 ]

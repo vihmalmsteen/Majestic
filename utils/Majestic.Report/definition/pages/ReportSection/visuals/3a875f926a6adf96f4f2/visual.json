@@ -7,7 +7,7 @@
     "z": 9000,
     "height": 220.65,
     "width": 605.98,
-    "tabOrder": 7000
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "azureMap",
@@ -154,21 +154,21 @@
             "zoom": {
               "expr": {
                 "Literal": {
-                  "Value": "-0.97D"
+                  "Value": "0.09D"
                 }
               }
             },
             "centerLatitude": {
               "expr": {
                 "Literal": {
-                  "Value": "12.059675428789163D"
+                  "Value": "22.420022505600954D"
                 }
               }
             },
             "centerLongitude": {
               "expr": {
                 "Literal": {
-                  "Value": "-52.41615303531637D"
+                  "Value": "-99.29142761230463D"
                 }
               }
             }

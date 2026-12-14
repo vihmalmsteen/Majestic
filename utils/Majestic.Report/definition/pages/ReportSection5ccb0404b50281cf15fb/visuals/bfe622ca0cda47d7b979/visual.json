@@ -4,10 +4,10 @@
   "position": {
     "x": 10,
     "y": 10,
-    "z": 100,
+    "z": 0,
     "height": 64,
     "width": 1260,
-    "tabOrder": 12000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Comparativa",
+                    "value": "       Comparativa",
                     "textStyle": {
                       "fontWeight": "bold",
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "22pt",
-                      "color": "#1F2D3D",
-                      "fontFamily": "Segoe UI Semibold"
+                      "color": "#1f2d3d"
                     }
                   }
                 ]

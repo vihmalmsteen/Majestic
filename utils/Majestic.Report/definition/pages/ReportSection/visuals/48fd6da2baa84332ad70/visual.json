@@ -4,10 +4,10 @@
   "position": {
     "x": 10,
     "y": 10,
-    "z": 100,
+    "z": 0,
     "height": 64,
     "width": 1260,
-    "tabOrder": 14000
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Análise Geral",
+                    "value": "       Análise Geral",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "Segoe UI Semibold",

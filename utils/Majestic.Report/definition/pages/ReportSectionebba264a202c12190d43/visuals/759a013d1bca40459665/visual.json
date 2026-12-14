@@ -4,10 +4,10 @@
   "position": {
     "x": 13,
     "y": 266,
-    "z": 36003,
+    "z": 31000,
     "height": 40,
     "width": 40,
-    "tabOrder": 36003
+    "tabOrder": 31000
   },
   "visual": {
     "visualType": "actionButton",

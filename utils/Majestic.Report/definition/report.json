@@ -75,6 +75,11 @@
       "type": "RegisteredResources",
       "items": [
         {
+          "name": "github8671049976089373.svg",
+          "path": "github8671049976089373.svg",
+          "type": "Image"
+        },
+        {
           "name": "majestic_nav_1.png",
           "path": "majestic_nav_1.png",
           "type": "Image"

@@ -7,7 +7,7 @@
     "z": 6000,
     "height": 22,
     "width": 288.2,
-    "tabOrder": 33000
+    "tabOrder": 32000
   },
   "visual": {
     "visualType": "textbox",
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "11pt",
-                      "color": "#1F2D3D"
+                      "color": "#1f2d3d"
                     }
                   }
                 ]
